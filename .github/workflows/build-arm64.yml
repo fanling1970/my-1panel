@@ -45,6 +45,7 @@ jobs:
             type=raw,value=latest-arm64
 
       - name: Build and push ARM64 image
+        id: build
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -58,7 +59,14 @@ jobs:
           build-args: |
             TARGETARCH=arm64
 
+      - name: Debug build output
+        if: failure()
+        run: |
+          echo "=== Build failed ==="
+          echo "Exit code: ${{ steps.build.outputs.exitcode }}"
+
       - name: Image info
+        if: success()
         run: |
           echo "✅ ARM64 image built!"
           echo "Tags: ${{ steps.meta.outputs.tags }}"
