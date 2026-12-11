@@ -1,0 +1,36 @@
+# ========================================
+# 1Panel 部署 - 路由器 (ARM64)
+# 用法: docker compose up -d
+# ========================================
+version: '3.8'
+
+services:
+  1panel-core:
+    image: ghcr.io/你的用户名/你的仓库:latest-arm64   # ← 改成你的 registry/image
+    container_name: 1panel-core
+    restart: unless-stopped
+    ports:
+      - "9999:9999"          # 面板端口
+      - "8080:8080"          # HTTP
+      - "443:443"            # HTTPS
+    volumes:
+      - 1panel-data:/opt
+    environment:
+      - TZ=Asia/Shanghai
+    command: ["1panel-core", "cmd"]
+
+  1panel-agent:
+    image: ghcr.io/你的用户名/你的仓库:latest-arm64   # ← 同上
+    container_name: 1panel-agent
+    restart: unless-stopped
+    ports:
+      - "8081:8081"          # agent 端口（按需修改）
+    volumes:
+      - 1panel-agent-data:/opt
+    environment:
+      - TZ=Asia/Shanghai
+    command: ["1panel-agent", "cmd"]
+
+volumes:
+  1panel-data:
+  1panel-agent-data:
