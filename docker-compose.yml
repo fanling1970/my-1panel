@@ -6,7 +6,7 @@ version: '3.8'
 
 services:
   1panel-core:
-    image: ghcr.io/你的用户名/你的仓库:latest-arm64   # ← 改成你的 registry/image
+    image: ghcr.io/fanling1970/my-1panel:latest-arm64
     container_name: 1panel-core
     restart: unless-stopped
     ports:
@@ -20,7 +20,7 @@ services:
     command: ["1panel-core", "cmd"]
 
   1panel-agent:
-    image: ghcr.io/你的用户名/你的仓库:latest-arm64   # ← 同上
+    image: ghcr.io/fanling1970/my-1panel:latest-arm64
     container_name: 1panel-agent
     restart: unless-stopped
     ports:
