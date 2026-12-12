@@ -7,7 +7,7 @@
 FROM node:22-alpine AS frontend-builder
 WORKDIR /src/frontend
 COPY frontend/package.json frontend/package-lock.json ./
-RUN npm ci --ignore-scripts
+RUN npm ci --ignore-scripts --registry=https://registry.npmmirror.com
 COPY frontend/ ./
 RUN npm run build:pro
 
@@ -16,13 +16,13 @@ FROM golang:1.27-alpine AS core-builder
 ENV GOTOOLCHAIN=local
 ENV GOPROXY=https://goproxy.cn,direct
 WORKDIR /src/core
-# 先把前端构建产物放到 core/cmd/server/web/（web.go embed 需要这些文件）
-COPY --from=frontend-builder /src/core/cmd/server/web/ ./cmd/server/web/
 # Go 模块依赖
 COPY core/go.mod core/go.sum ./
 RUN go mod download
 # Go 源码
 COPY core/ ./
+# 前端构建产物放到 cmd/server/web/（web.go embed 需要）
+COPY --from=frontend-builder /src/core/cmd/server/web/ ./cmd/server/web/
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH:-amd64} \
     go build -trimpath -ldflags "-s -w" -o /bin/1panel-core ./cmd/server/main.go
 

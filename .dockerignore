@@ -1,0 +1,42 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# IDE
+.idea
+.vscode
+
+# Frontend (already built locally, not needed in context)
+frontend/node_modules
+frontend/dist
+frontend/.vite
+
+# Core (Go cache) - keep web.go + static for embed
+core/cmd/server/web/assets
+core/cmd/server/web/index.html
+core/cmd/server/web/favicon.png
+
+# Agent
+agent/utils/vm/helper/bin
+
+# Build output
+build/
+
+# Logs & misc
+*.log
+*.zip
+docs/
+scripts/
+.github/
+Makefile
+README.md
+LICENSE
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+OWNERS
+sonar-project.properties
+
+# Docker (keep Dockerfile, ignore compose)
+!dockerfile/Dockerfile
+docker-compose.yml

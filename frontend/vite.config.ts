@@ -61,10 +61,15 @@ export default defineConfig(async ({ mode }: ConfigEnv): Promise<UserConfig> => 
     return {
         resolve: {
             preserveSymlinks: true,
-            alias: {
-                '@': resolve(__dirname, './src'),
-                'vue-i18n': 'vue-i18n/dist/vue-i18n.cjs.js',
-            },
+            alias: [
+                { find: '@vue-office/docx/lib/index.css', replacement: resolve(__dirname, './node_modules/@vue-office/docx/lib/v3/index.css') },
+                { find: '@vue-office/excel/lib/index.css', replacement: resolve(__dirname, './node_modules/@vue-office/excel/lib/v3/index.css') },
+                { find: '@vue-office/docx', replacement: resolve(__dirname, './node_modules/@vue-office/docx/lib/v3/index.js') },
+                { find: '@vue-office/excel', replacement: resolve(__dirname, './node_modules/@vue-office/excel/lib/v3/index.js') },
+                { find: '@', replacement: resolve(__dirname, './src') },
+                { find: 'vue-i18n', replacement: 'vue-i18n/dist/vue-i18n.cjs.js' },
+                { find: 'vue-demi', replacement: 'vue-demi/lib/index.mjs' },
+            ],
         },
         define: {
             __APP_INFO__: JSON.stringify(__APP_INFO__),
@@ -157,6 +162,13 @@ export default defineConfig(async ({ mode }: ConfigEnv): Promise<UserConfig> => 
                         mangle: true,
                     },
                     manualChunks: getManualChunkName,
+                },
+            },
+            rolldownOptions: {
+                resolve: {
+                    alias: {
+                        'vue-demi': 'vue-demi/lib/index.mjs',
+                    },
                 },
             },
         },
