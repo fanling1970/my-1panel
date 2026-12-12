@@ -18,7 +18,6 @@ core/cmd/server/web/index.html
 core/cmd/server/web/favicon.png
 
 # Agent
-agent/utils/vm/helper/bin
 
 # Build output
 build/
