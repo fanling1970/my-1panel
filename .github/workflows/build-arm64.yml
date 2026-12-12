@@ -37,7 +37,9 @@ jobs:
         with:
           registry: ghcr.io
           username: ${{ github.repository_owner }}
-          password: ${{ secrets.GHCR_PAT || secrets.GITHUB_TOKEN }}
+          # GITHUB_TOKEN has packages:write by default in workflow permissions.
+          # GHCR_PAT is optional (use if you need longer-lived access outside CI).
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push linux/arm64 image
         uses: docker/build-push-action@v6
