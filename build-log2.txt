@@ -1,0 +1,1038 @@
+﻿ï»¿2026-12-12T00:28:33.3184307Z Current runner version: '2.338.2'
+2026-12-12T00:28:33.3207909Z ##[group]Runner Image Provisioner
+2026-12-12T00:28:33.3208996Z Hosted Compute Agent
+2026-12-12T00:28:33.3209581Z Version: 20261111.635
+2026-12-12T00:28:33.3210302Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T00:28:33.3211073Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T00:28:33.3211785Z Worker ID: {5dc9b198-3be5-4b3c-bff6-1c9aa8c7e1bc}
+2026-12-12T00:28:33.3212510Z Region: westcentralus
+2026-12-12T00:28:33.3213093Z Cloud: Azure
+2026-12-12T00:28:33.3213672Z ##[endgroup]
+2026-12-12T00:28:33.3215416Z ##[group]Operating System
+2026-12-12T00:28:33.3216432Z Ubuntu
+2026-12-12T00:28:33.3216993Z 26.04.1
+2026-12-12T00:28:33.3217553Z LTS
+2026-12-12T00:28:33.3218101Z ##[endgroup]
+2026-12-12T00:28:33.3218862Z ##[group]Runner Image
+2026-12-12T00:28:33.3219446Z Image: ubuntu-26.04
+2026-12-12T00:28:33.3220109Z Version: 20261129.15.1
+2026-12-12T00:28:33.3221300Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-12T00:28:33.3222946Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-12T00:28:33.3223872Z ##[endgroup]
+2026-12-12T00:28:33.3225119Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T00:28:33.3227302Z Contents: read
+2026-12-12T00:28:33.3227979Z Metadata: read
+2026-12-12T00:28:33.3228705Z Packages: write
+2026-12-12T00:28:33.3229336Z ##[endgroup]
+2026-12-12T00:28:33.3231475Z Secret source: Actions
+2026-12-12T00:28:33.3232560Z Cache mode: write
+2026-12-12T00:28:33.3233487Z Prepare workflow directory
+2026-12-12T00:28:33.3836637Z Prepare all required actions
+2026-12-12T00:28:33.3906427Z Getting action download info
+2026-12-12T00:28:33.7626610Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-12T00:28:33.8597347Z Download action repository 'docker/setup-buildx-action@v3' (SHA:8d2750c68a42422c14e847fe6c8ac0403b4cbd6f)
+2026-12-12T00:28:34.4372262Z Download action repository 'docker/login-action@v3' (SHA:c94ce9fb468520275223c153574b00df6fe4bcc9)
+2026-12-12T00:28:35.0569832Z Download action repository 'docker/metadata-action@v5' (SHA:c299e40c65443455700f0fdfc63efafe5b349051)
+2026-12-12T00:28:35.6900733Z Download action repository 'docker/build-push-action@v6' (SHA:10e90e3645eae34f1e60eeb005ba3a3d33f178e8)
+2026-12-12T00:28:36.3311866Z Complete job name: build-arm64
+2026-12-12T00:28:36.4166002Z ##[group]Run actions/checkout@v4
+2026-12-12T00:28:36.4166726Z with:
+2026-12-12T00:28:36.4167137Z   repository: fanling1970/my-1panel
+2026-12-12T00:28:36.4170306Z   token: ***
+2026-12-12T00:28:36.4170608Z   ssh-strict: true
+2026-12-12T00:28:36.4170998Z   ssh-user: git
+2026-12-12T00:28:36.4171352Z   persist-credentials: true
+2026-12-12T00:28:36.4172167Z   clean: true
+2026-12-12T00:28:36.4172821Z   sparse-checkout-cone-mode: true
+2026-12-12T00:28:36.4173399Z   fetch-depth: 1
+2026-12-12T00:28:36.4174013Z   fetch-tags: false
+2026-12-12T00:28:36.4174547Z   show-progress: true
+2026-12-12T00:28:36.4175161Z   lfs: false
+2026-12-12T00:28:36.4175715Z   submodules: false
+2026-12-12T00:28:36.4176249Z   set-safe-directory: true
+2026-12-12T00:28:36.4176889Z   allow-unsafe-pr-checkout: false
+2026-12-12T00:28:36.4178004Z env:
+2026-12-12T00:28:36.4178813Z   REGISTRY: ghcr.io
+2026-12-12T00:28:36.4179480Z   IMAGE_NAME: fanling1970/my-1panel
+2026-12-12T00:28:36.4180051Z ##[endgroup]
+2026-12-12T00:28:36.6843045Z Syncing repository: fanling1970/my-1panel
+2026-12-12T00:28:36.6845055Z ##[group]Getting Git version info
+2026-12-12T00:28:36.6845727Z Working directory is '/home/runner/work/my-1panel/my-1panel'
+2026-12-12T00:28:36.6846594Z [command]/usr/bin/git version
+2026-12-12T00:28:36.6854126Z git version 2.56.1
+2026-12-12T00:28:36.6879039Z ##[endgroup]
+2026-12-12T00:28:36.6895551Z Temporarily overriding HOME='/home/runner/work/_temp/ae744c0d-5f3a-4a48-ab7b-903b7f6ade50' before making global git config changes
+2026-12-12T00:28:36.6896596Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T00:28:36.6901764Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/my-1panel/my-1panel
+2026-12-12T00:28:36.6972238Z Deleting the contents of '/home/runner/work/my-1panel/my-1panel'
+2026-12-12T00:28:36.6976464Z ##[group]Initializing the repository
+2026-12-12T00:28:36.6981232Z [command]/usr/bin/git init /home/runner/work/my-1panel/my-1panel
+2026-12-12T00:28:36.7093295Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T00:28:36.7094842Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T00:28:36.7095769Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T00:28:36.7096416Z hint: call:
+2026-12-12T00:28:36.7096753Z hint:
+2026-12-12T00:28:36.7097245Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T00:28:36.7097708Z hint:
+2026-12-12T00:28:36.7098313Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T00:28:36.7099465Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T00:28:36.7100031Z hint:
+2026-12-12T00:28:36.7100514Z hint: 	git branch -m <name>
+2026-12-12T00:28:36.7100948Z hint:
+2026-12-12T00:28:36.7101616Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T00:28:36.7105348Z Initialized empty Git repository in /home/runner/work/my-1panel/my-1panel/.git/
+2026-12-12T00:28:36.7118933Z [command]/usr/bin/git remote add origin https://github.com/fanling1970/my-1panel
+2026-12-12T00:28:36.7175798Z ##[endgroup]
+2026-12-12T00:28:36.7176634Z ##[group]Disabling automatic garbage collection
+2026-12-12T00:28:36.7189786Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T00:28:36.7223346Z ##[endgroup]
+2026-12-12T00:28:36.7223949Z ##[group]Setting up auth
+2026-12-12T00:28:36.7235461Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T00:28:36.7294972Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T00:28:36.7809379Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T00:28:36.7853997Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T00:28:36.8139791Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T00:28:36.8176890Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T00:28:36.8450485Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T00:28:36.8491617Z ##[endgroup]
+2026-12-12T00:28:36.8492251Z ##[group]Fetching the repository
+2026-12-12T00:28:36.8501415Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +17a915b2c1e7256a890df6bd1c523847a278951a:refs/remotes/origin/main
+2026-12-12T00:28:37.6008612Z From https://github.com/fanling1970/my-1panel
+2026-12-12T00:28:37.6009528Z  * [new ref]         17a915b2c1e7256a890df6bd1c523847a278951a -> origin/main
+2026-12-12T00:28:37.6014648Z ##[endgroup]
+2026-12-12T00:28:37.6015095Z ##[group]Determining the checkout info
+2026-12-12T00:28:37.6017767Z ##[endgroup]
+2026-12-12T00:28:37.6023744Z [command]/usr/bin/git sparse-checkout disable
+2026-12-12T00:28:37.6080586Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T00:28:37.6112050Z ##[group]Checking out the ref
+2026-12-12T00:28:37.6115637Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-12T00:28:37.8134863Z Switched to a new branch 'main'
+2026-12-12T00:28:37.8140370Z branch 'main' set up to track 'origin/main'.
+2026-12-12T00:28:37.8152211Z ##[endgroup]
+2026-12-12T00:28:37.8201538Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T00:28:37.8227775Z 17a915b2c1e7256a890df6bd1c523847a278951a
+2026-12-12T00:28:37.8482642Z ##[group]Run docker/setup-buildx-action@v3
+2026-12-12T00:28:37.8482982Z with:
+2026-12-12T00:28:37.8483183Z   driver: docker-container
+2026-12-12T00:28:37.8483420Z   use: true
+2026-12-12T00:28:37.8483617Z   keep-state: false
+2026-12-12T00:28:37.8483846Z   cache-binary: true
+2026-12-12T00:28:37.8484056Z   cleanup: true
+2026-12-12T00:28:37.8484261Z   install: false
+2026-12-12T00:28:37.8484454Z env:
+2026-12-12T00:28:37.8484633Z   REGISTRY: ghcr.io
+2026-12-12T00:28:37.8484854Z   IMAGE_NAME: fanling1970/my-1panel
+2026-12-12T00:28:37.8485111Z ##[endgroup]
+2026-12-12T00:28:38.1066051Z (node:2496) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T00:28:38.1067316Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T00:28:38.1127487Z ##[group]Docker info
+2026-12-12T00:28:38.1156417Z [command]/usr/bin/docker version
+2026-12-12T00:28:38.2508248Z Client: Docker Engine - Community
+2026-12-12T00:28:38.2509541Z  Version:           29.4.2
+2026-12-12T00:28:38.2510110Z  API version:       1.54
+2026-12-12T00:28:38.2510853Z  Go version:        go1.26.2
+2026-12-12T00:28:38.2519627Z  Git commit:        055a478
+2026-12-12T00:28:38.2520199Z  Built:             Fri May  1 10:24:04 2026
+2026-12-12T00:28:38.2520732Z  OS/Arch:           linux/amd64
+2026-12-12T00:28:38.2521072Z  Context:           default
+2026-12-12T00:28:38.2521314Z 
+2026-12-12T00:28:38.2521505Z Server: Docker Engine - Community
+2026-12-12T00:28:38.2521849Z  Engine:
+2026-12-12T00:28:38.2522217Z   Version:          29.4.2
+2026-12-12T00:28:38.2522646Z   API version:      1.54 (minimum version 1.40)
+2026-12-12T00:28:38.2523042Z   Go version:       go1.26.2
+2026-12-12T00:28:38.2523775Z   Git commit:       d329809
+2026-12-12T00:28:38.2524549Z   Built:            Fri May  1 10:24:04 2026
+2026-12-12T00:28:38.2525590Z   OS/Arch:          linux/amd64
+2026-12-12T00:28:38.2526265Z   Experimental:     false
+2026-12-12T00:28:38.2526788Z  containerd:
+2026-12-12T00:28:38.2527334Z   Version:          v2.4.2
+2026-12-12T00:28:38.2527972Z   GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+2026-12-12T00:28:38.2539280Z  runc:
+2026-12-12T00:28:38.2540224Z   Version:          1.5.3
+2026-12-12T00:28:38.2540863Z   GitCommit:        v1.5.3-0-g46365c62
+2026-12-12T00:28:38.2541652Z  docker-init:
+2026-12-12T00:28:38.2542357Z   Version:          0.19.0
+2026-12-12T00:28:38.2542948Z   GitCommit:        de40ad0
+2026-12-12T00:28:38.2567647Z [command]/usr/bin/docker info
+2026-12-12T00:28:38.4854049Z Client: Docker Engine - Community
+2026-12-12T00:28:38.4855604Z  Version:    29.4.2
+2026-12-12T00:28:38.4877019Z  Context:    default
+2026-12-12T00:28:38.4877820Z  Debug Mode: false
+2026-12-12T00:28:38.4879118Z  Plugins:
+2026-12-12T00:28:38.4879587Z   buildx: Docker Buildx (Docker Inc.)
+2026-12-12T00:28:38.4880128Z     Version:  v0.39.1
+2026-12-12T00:28:38.4880646Z     Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+2026-12-12T00:28:38.4881256Z   compose: Docker Compose (Docker Inc.)
+2026-12-12T00:28:38.4881705Z     Version:  v5.1.3
+2026-12-12T00:28:38.4882146Z     Path:     /usr/libexec/docker/cli-plugins/docker-compose
+2026-12-12T00:28:38.4882557Z 
+2026-12-12T00:28:38.4882694Z Server:
+2026-12-12T00:28:38.4883088Z  Containers: 0
+2026-12-12T00:28:38.4883446Z   Running: 0
+2026-12-12T00:28:38.4883808Z   Paused: 0
+2026-12-12T00:28:38.4884131Z   Stopped: 0
+2026-12-12T00:28:38.4884437Z  Images: 6
+2026-12-12T00:28:38.4884751Z  Server Version: 29.4.2
+2026-12-12T00:28:38.4885153Z  Storage Driver: overlayfs
+2026-12-12T00:28:38.4885621Z   driver-type: io.containerd.snapshotter.v1
+2026-12-12T00:28:38.4886220Z  Logging Driver: json-file
+2026-12-12T00:28:38.4886669Z  Cgroup Driver: systemd
+2026-12-12T00:28:38.4887169Z  Cgroup Version: 2
+2026-12-12T00:28:38.4887596Z  Plugins:
+2026-12-12T00:28:38.4887945Z   Volume: local
+2026-12-12T00:28:38.4889038Z   Network: bridge host ipvlan macvlan null overlay
+2026-12-12T00:28:38.4889827Z   Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+2026-12-12T00:28:38.4890392Z  CDI spec directories:
+2026-12-12T00:28:38.4890752Z   /etc/cdi
+2026-12-12T00:28:38.4890946Z   /var/run/cdi
+2026-12-12T00:28:38.4891175Z  Swarm: inactive
+2026-12-12T00:28:38.4891523Z  Runtimes: io.containerd.runc.v2 runc
+2026-12-12T00:28:38.4891874Z  Default Runtime: runc
+2026-12-12T00:28:38.4892109Z  Init Binary: docker-init
+2026-12-12T00:28:38.4892497Z  containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+2026-12-12T00:28:38.4892965Z  runc version: v1.5.3-0-g46365c62
+2026-12-12T00:28:38.4893240Z  init version: de40ad0
+2026-12-12T00:28:38.4893562Z  Security Options:
+2026-12-12T00:28:38.4893824Z   apparmor
+2026-12-12T00:28:38.4894010Z   seccomp
+2026-12-12T00:28:38.4894255Z    Profile: builtin
+2026-12-12T00:28:38.4894532Z   cgroupns
+2026-12-12T00:28:38.4894733Z  Kernel Version: 7.0.0-1020-azure
+2026-12-12T00:28:38.4895122Z  Operating System: Ubuntu 26.04.1 LTS
+2026-12-12T00:28:38.4895406Z  OSType: linux
+2026-12-12T00:28:38.4895606Z  Architecture: x86_64
+2026-12-12T00:28:38.4895985Z  CPUs: 4
+2026-12-12T00:28:38.4896206Z  Total Memory: 15.61GiB
+2026-12-12T00:28:38.4896499Z  Name: runnervm5g69j
+2026-12-12T00:28:38.4896798Z  ID: 5e6d5f43-d65b-4607-ab1a-5e3524e9d4fe
+2026-12-12T00:28:38.4897109Z  Docker Root Dir: /var/lib/docker
+2026-12-12T00:28:38.4897389Z  Debug Mode: false
+2026-12-12T00:28:38.4897697Z  Username: githubactions
+2026-12-12T00:28:38.4898186Z  Experimental: false
+2026-12-12T00:28:38.4898950Z  Insecure Registries:
+2026-12-12T00:28:38.4902708Z   ::1/128
+2026-12-12T00:28:38.4902993Z   127.0.0.0/8
+2026-12-12T00:28:38.4903229Z  Live Restore Enabled: false
+2026-12-12T00:28:38.4903603Z  Firewall Backend: iptables
+2026-12-12T00:28:38.4903920Z 
+2026-12-12T00:28:38.4904396Z ##[endgroup]
+2026-12-12T00:28:38.5686766Z ##[group]Buildx version
+2026-12-12T00:28:38.5717138Z [command]/usr/bin/docker buildx version
+2026-12-12T00:28:38.6528293Z github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+2026-12-12T00:28:38.6584415Z ##[endgroup]
+2026-12-12T00:28:38.6783906Z ##[group]Inspecting default docker context
+2026-12-12T00:28:38.6946318Z [
+2026-12-12T00:28:38.6946672Z   {
+2026-12-12T00:28:38.6946919Z     "Name": "default",
+2026-12-12T00:28:38.6947188Z     "Metadata": {},
+2026-12-12T00:28:38.6947471Z     "Endpoints": {
+2026-12-12T00:28:38.6947700Z       "docker": {
+2026-12-12T00:28:38.6947950Z         "Host": "unix:///var/run/docker.sock",
+2026-12-12T00:28:38.6948619Z         "SkipTLSVerify": false
+2026-12-12T00:28:38.6949109Z       }
+2026-12-12T00:28:38.6949644Z     },
+2026-12-12T00:28:38.6950771Z     "TLSMaterial": {},
+2026-12-12T00:28:38.6951559Z     "Storage": {
+2026-12-12T00:28:38.6951957Z       "MetadataPath": "<IN MEMORY>",
+2026-12-12T00:28:38.6952253Z       "TLSPath": "<IN MEMORY>"
+2026-12-12T00:28:38.6952491Z     }
+2026-12-12T00:28:38.6952665Z   }
+2026-12-12T00:28:38.6952833Z ]
+2026-12-12T00:28:38.6954288Z ##[endgroup]
+2026-12-12T00:28:38.6955180Z ##[group]Creating a new builder instance
+2026-12-12T00:28:38.8387253Z [command]/usr/bin/docker buildx create --name builder-cc2c4bb0-2d8e-4c95-90bc-5796b52711da --driver docker-container --buildkitd-flags --allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host --use
+2026-12-12T00:28:38.9359894Z builder-cc2c4bb0-2d8e-4c95-90bc-5796b52711da
+2026-12-12T00:28:38.9405764Z ##[endgroup]
+2026-12-12T00:28:38.9406310Z ##[group]Booting builder
+2026-12-12T00:28:38.9443102Z [command]/usr/bin/docker buildx inspect --bootstrap --builder builder-cc2c4bb0-2d8e-4c95-90bc-5796b52711da
+2026-12-12T00:28:39.0076681Z #1 [internal] booting buildkit
+2026-12-12T00:28:39.1582781Z #1 pulling image moby/buildkit:buildx-stable-1
+2026-12-12T00:28:41.4526375Z #1 pulling image moby/buildkit:buildx-stable-1 2.4s done
+2026-12-12T00:28:42.5489476Z #1 creating container buildx_buildkit_builder-cc2c4bb0-2d8e-4c95-90bc-5796b52711da0
+2026-12-12T00:28:43.3600064Z #1 creating container buildx_buildkit_builder-cc2c4bb0-2d8e-4c95-90bc-5796b52711da0 0.8s done
+2026-12-12T00:28:43.4055306Z #1 DONE 4.4s
+2026-12-12T00:28:43.4435044Z Name:          builder-cc2c4bb0-2d8e-4c95-90bc-5796b52711da
+2026-12-12T00:28:43.4437292Z Driver:        docker-container
+2026-12-12T00:28:43.4439169Z Last Activity: 2026-12-12 00:28:38 +0000 UTC
+2026-12-12T00:28:43.4439484Z 
+2026-12-12T00:28:43.4439601Z Nodes:
+2026-12-12T00:28:43.4440018Z Name:                  builder-cc2c4bb0-2d8e-4c95-90bc-5796b52711da0
+2026-12-12T00:28:43.4440617Z Endpoint:              unix:///var/run/docker.sock
+2026-12-12T00:28:43.4441126Z Status:                running
+2026-12-12T00:28:43.4442032Z BuildKit daemon flags: --allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host
+2026-12-12T00:28:43.4443006Z BuildKit version:      v0.35.2
+2026-12-12T00:28:43.4443563Z Platforms:             linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/386
+2026-12-12T00:28:43.4444171Z Labels:
+2026-12-12T00:28:43.4444638Z  org.mobyproject.buildkit.worker.executor:         oci
+2026-12-12T00:28:43.4445739Z  org.mobyproject.buildkit.worker.hostname:         122d3393817c
+2026-12-12T00:28:43.4446515Z  org.mobyproject.buildkit.worker.network:          host
+2026-12-12T00:28:43.4447422Z  org.mobyproject.buildkit.worker.oci.process-mode: sandbox
+2026-12-12T00:28:43.4448274Z  org.mobyproject.buildkit.worker.selinux.enabled:  false
+2026-12-12T00:28:43.4449325Z  org.mobyproject.buildkit.worker.snapshotter:      overlayfs
+2026-12-12T00:28:43.4450078Z GC Policy rule#0:
+2026-12-12T00:28:43.4450598Z  All:            false
+2026-12-12T00:28:43.4451277Z  Filters:        type==source.local type==exec.cachemount type==source.git.checkout
+2026-12-12T00:28:43.4452165Z  Keep Duration:  48h0m0s
+2026-12-12T00:28:43.4452655Z  Max Used Space: 488.3MiB
+2026-12-12T00:28:43.4453138Z GC Policy rule#1:
+2026-12-12T00:28:43.4453555Z  All:            false
+2026-12-12T00:28:43.4454001Z  Keep Duration:  1440h0m0s
+2026-12-12T00:28:43.4454472Z  Reserved Space: 9.313GiB
+2026-12-12T00:28:43.4454966Z  Max Used Space: 93.13GiB
+2026-12-12T00:28:43.4455434Z  Min Free Space: 27.01GiB
+2026-12-12T00:28:43.4455948Z GC Policy rule#2:
+2026-12-12T00:28:43.4456375Z  All:            false
+2026-12-12T00:28:43.4456836Z  Reserved Space: 9.313GiB
+2026-12-12T00:28:43.4457294Z  Max Used Space: 93.13GiB
+2026-12-12T00:28:43.4457750Z  Min Free Space: 27.01GiB
+2026-12-12T00:28:43.4458228Z GC Policy rule#3:
+2026-12-12T00:28:43.4458949Z  All:            true
+2026-12-12T00:28:43.4459671Z  Reserved Space: 9.313GiB
+2026-12-12T00:28:43.4460154Z  Max Used Space: 93.13GiB
+2026-12-12T00:28:43.4460725Z  Min Free Space: 27.01GiB
+2026-12-12T00:28:43.4499636Z ##[endgroup]
+2026-12-12T00:28:43.5558001Z ##[group]Inspect builder
+2026-12-12T00:28:43.5612634Z {
+2026-12-12T00:28:43.5613015Z   "nodes": [
+2026-12-12T00:28:43.5613312Z     {
+2026-12-12T00:28:43.5613710Z       "name": "builder-cc2c4bb0-2d8e-4c95-90bc-5796b52711da0",
+2026-12-12T00:28:43.5614333Z       "endpoint": "unix:///var/run/docker.sock",
+2026-12-12T00:28:43.5614901Z       "status": "running",
+2026-12-12T00:28:43.5615733Z       "buildkitd-flags": "--allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host",
+2026-12-12T00:28:43.5616654Z       "buildkit": "v0.35.2",
+2026-12-12T00:28:43.5617197Z       "platforms": "linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/386",
+2026-12-12T00:28:43.5617642Z       "features": {
+2026-12-12T00:28:43.5618081Z         "Automatically load images to the Docker Engine image store": true,
+2026-12-12T00:28:43.5618796Z         "Cache export": true,
+2026-12-12T00:28:43.5619045Z         "Direct push": true,
+2026-12-12T00:28:43.5619289Z         "Docker exporter": true,
+2026-12-12T00:28:43.5619541Z         "Multi-platform build": true,
+2026-12-12T00:28:43.5619801Z         "OCI exporter": true
+2026-12-12T00:28:43.5620184Z       },
+2026-12-12T00:28:43.5620378Z       "labels": {
+2026-12-12T00:28:43.5620646Z         "org.mobyproject.buildkit.worker.executor": "oci",
+2026-12-12T00:28:43.5621346Z         "org.mobyproject.buildkit.worker.hostname": "122d3393817c",
+2026-12-12T00:28:43.5621751Z         "org.mobyproject.buildkit.worker.network": "host",
+2026-12-12T00:28:43.5622306Z         "org.mobyproject.buildkit.worker.oci.process-mode": "sandbox",
+2026-12-12T00:28:43.5622795Z         "org.mobyproject.buildkit.worker.selinux.enabled": "false",
+2026-12-12T00:28:43.5623375Z         "org.mobyproject.buildkit.worker.snapshotter": "overlayfs"
+2026-12-12T00:28:43.5623765Z       },
+2026-12-12T00:28:43.5623953Z       "gcPolicy": [
+2026-12-12T00:28:43.5624179Z         {
+2026-12-12T00:28:43.5624359Z           "all": false,
+2026-12-12T00:28:43.5624562Z           "filter": [
+2026-12-12T00:28:43.5624924Z             "type==source.local type==exec.cachemount type==source.git.checkout"
+2026-12-12T00:28:43.5625294Z           ],
+2026-12-12T00:28:43.5625514Z           "keepDuration": "48h0m0s",
+2026-12-12T00:28:43.5625773Z           "maxUsedSpace": "488.3MiB"
+2026-12-12T00:28:43.5626099Z         },
+2026-12-12T00:28:43.5626277Z         {
+2026-12-12T00:28:43.5626447Z           "all": false,
+2026-12-12T00:28:43.5626666Z           "keepDuration": "1440h0m0s",
+2026-12-12T00:28:43.5626953Z           "reservedSpace": "9.313GiB",
+2026-12-12T00:28:43.5627601Z           "maxUsedSpace": "93.13GiB",
+2026-12-12T00:28:43.5628035Z           "minFreeSpace": "27.01GiB"
+2026-12-12T00:28:43.5628717Z         },
+2026-12-12T00:28:43.5629016Z         {
+2026-12-12T00:28:43.5629317Z           "all": false,
+2026-12-12T00:28:43.5629751Z           "reservedSpace": "9.313GiB",
+2026-12-12T00:28:43.5630208Z           "maxUsedSpace": "93.13GiB",
+2026-12-12T00:28:43.5630507Z           "minFreeSpace": "27.01GiB"
+2026-12-12T00:28:43.5630765Z         },
+2026-12-12T00:28:43.5630958Z         {
+2026-12-12T00:28:43.5631150Z           "all": true,
+2026-12-12T00:28:43.5631384Z           "reservedSpace": "9.313GiB",
+2026-12-12T00:28:43.5631660Z           "maxUsedSpace": "93.13GiB",
+2026-12-12T00:28:43.5631907Z           "minFreeSpace": "27.01GiB"
+2026-12-12T00:28:43.5632175Z         }
+2026-12-12T00:28:43.5632357Z       ]
+2026-12-12T00:28:43.5632522Z     }
+2026-12-12T00:28:43.5632706Z   ],
+2026-12-12T00:28:43.5632970Z   "name": "builder-cc2c4bb0-2d8e-4c95-90bc-5796b52711da",
+2026-12-12T00:28:43.5633325Z   "driver": "docker-container",
+2026-12-12T00:28:43.5633610Z   "lastActivity": "2026-12-12T00:28:38.000Z"
+2026-12-12T00:28:43.5633909Z }
+2026-12-12T00:28:43.5634385Z ##[endgroup]
+2026-12-12T00:28:43.5634754Z ##[group]BuildKit version
+2026-12-12T00:28:43.5635039Z builder-cc2c4bb0-2d8e-4c95-90bc-5796b52711da0: v0.35.2
+2026-12-12T00:28:43.5635487Z ##[endgroup]
+2026-12-12T00:28:43.5791958Z ##[group]Run docker/login-action@v3
+2026-12-12T00:28:43.5792447Z with:
+2026-12-12T00:28:43.5792768Z   registry: ghcr.io
+2026-12-12T00:28:43.5793133Z   username: fanling1970
+2026-12-12T00:28:43.5798917Z   password: ***
+2026-12-12T00:28:43.5799302Z   logout: true
+2026-12-12T00:28:43.5799629Z env:
+2026-12-12T00:28:43.5799929Z   REGISTRY: ghcr.io
+2026-12-12T00:28:43.5800308Z   IMAGE_NAME: fanling1970/my-1panel
+2026-12-12T00:28:43.5800755Z ##[endgroup]
+2026-12-12T00:28:43.8976507Z Logging into ghcr.io...
+2026-12-12T00:28:43.9039013Z (node:2971) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T00:28:43.9040351Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T00:28:44.3518271Z Login Succeeded!
+2026-12-12T00:28:44.3738082Z ##[group]Run docker/metadata-action@v5
+2026-12-12T00:28:44.3738703Z with:
+2026-12-12T00:28:44.3739089Z   images: ghcr.io/fanling1970/my-1panel
+2026-12-12T00:28:44.3739539Z   tags: type=sha,prefix=arm64-
+type=raw,value=latest-arm64
+
+2026-12-12T00:28:44.3740036Z   context: workflow
+2026-12-12T00:28:44.3742876Z   github-token: ***
+2026-12-12T00:28:44.3743211Z env:
+2026-12-12T00:28:44.3743532Z   REGISTRY: ghcr.io
+2026-12-12T00:28:44.3743838Z   IMAGE_NAME: fanling1970/my-1panel
+2026-12-12T00:28:44.3744242Z ##[endgroup]
+2026-12-12T00:28:44.7566910Z (node:2992) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T00:28:44.7569140Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T00:28:45.2228997Z ##[group]Context info
+2026-12-12T00:28:45.2229565Z eventName: push
+2026-12-12T00:28:45.2230131Z sha: 17a915b2c1e7256a890df6bd1c523847a278951a
+2026-12-12T00:28:45.2231251Z ref: refs/heads/main
+2026-12-12T00:28:45.2231938Z workflow: Build ARM64 Image
+2026-12-12T00:28:45.2232619Z action: meta
+2026-12-12T00:28:45.2233210Z actor: fanling1970
+2026-12-12T00:28:45.2233734Z runNumber: 5
+2026-12-12T00:28:45.2234190Z runId: 48905999845
+2026-12-12T00:28:45.2235090Z commitDate: Sat Dec 12 2026 00:28:14 GMT+0000 (Coordinated Universal Time)
+2026-12-12T00:28:45.2236308Z ##[endgroup]
+2026-12-12T00:28:45.2241060Z ##[group]Processing images input
+2026-12-12T00:28:45.2242197Z name=ghcr.io/fanling1970/my-1panel,enable=true
+2026-12-12T00:28:45.2243671Z ##[endgroup]
+2026-12-12T00:28:45.2253107Z ##[group]Processing tags input
+2026-12-12T00:28:45.2257015Z type=raw,value=latest-arm64,enable=true,priority=200
+2026-12-12T00:28:45.2258606Z type=sha,prefix=arm64-,format=short,enable=true,priority=100
+2026-12-12T00:28:45.2260314Z ##[endgroup]
+2026-12-12T00:28:45.2261479Z ##[group]Processing flavor input
+2026-12-12T00:28:45.2262290Z latest=auto
+2026-12-12T00:28:45.2263135Z prefix=
+2026-12-12T00:28:45.2263774Z prefixLatest=false
+2026-12-12T00:28:45.2264495Z suffix=
+2026-12-12T00:28:45.2265090Z suffixLatest=false
+2026-12-12T00:28:45.2265950Z ##[endgroup]
+2026-12-12T00:28:45.2327793Z ##[group]Docker image version
+2026-12-12T00:28:45.2328946Z latest-arm64
+2026-12-12T00:28:45.2329921Z ##[endgroup]
+2026-12-12T00:28:45.2330557Z ##[group]Docker tags
+2026-12-12T00:28:45.2330971Z ghcr.io/fanling1970/my-1panel:latest-arm64
+2026-12-12T00:28:45.2331490Z ghcr.io/fanling1970/my-1panel:arm64-17a915b
+2026-12-12T00:28:45.2332231Z ##[endgroup]
+2026-12-12T00:28:45.2490084Z ##[group]Docker labels
+2026-12-12T00:28:45.2490654Z org.opencontainers.image.created=2026-12-12T00:28:45.225Z
+2026-12-12T00:28:45.2491972Z org.opencontainers.image.description=ä½¿ç¨1panelæºç æå»º
+2026-12-12T00:28:45.2492588Z org.opencontainers.image.licenses=GPL-3.0
+2026-12-12T00:28:45.2493436Z org.opencontainers.image.revision=17a915b2c1e7256a890df6bd1c523847a278951a
+2026-12-12T00:28:45.2494549Z org.opencontainers.image.source=https://github.com/fanling1970/my-1panel
+2026-12-12T00:28:45.2495422Z org.opencontainers.image.title=my-1panel
+2026-12-12T00:28:45.2496224Z org.opencontainers.image.url=https://github.com/fanling1970/my-1panel
+2026-12-12T00:28:45.2497130Z org.opencontainers.image.version=latest-arm64
+2026-12-12T00:28:45.2498033Z ##[endgroup]
+2026-12-12T00:28:45.2498949Z ##[group]Annotations
+2026-12-12T00:28:45.2499591Z manifest:org.opencontainers.image.created=2026-12-12T00:28:45.225Z
+2026-12-12T00:28:45.2500699Z manifest:org.opencontainers.image.description=ä½¿ç¨1panelæºç æå»º
+2026-12-12T00:28:45.2501434Z manifest:org.opencontainers.image.licenses=GPL-3.0
+2026-12-12T00:28:45.2502427Z manifest:org.opencontainers.image.revision=17a915b2c1e7256a890df6bd1c523847a278951a
+2026-12-12T00:28:45.2503653Z manifest:org.opencontainers.image.source=https://github.com/fanling1970/my-1panel
+2026-12-12T00:28:45.2504597Z manifest:org.opencontainers.image.title=my-1panel
+2026-12-12T00:28:45.2505474Z manifest:org.opencontainers.image.url=https://github.com/fanling1970/my-1panel
+2026-12-12T00:28:45.2506917Z manifest:org.opencontainers.image.version=latest-arm64
+2026-12-12T00:28:45.2507914Z ##[endgroup]
+2026-12-12T00:28:45.2508782Z ##[group]JSON output
+2026-12-12T00:28:45.2509246Z {
+2026-12-12T00:28:45.2509590Z   "tags": [
+2026-12-12T00:28:45.2510055Z     "ghcr.io/fanling1970/my-1panel:latest-arm64",
+2026-12-12T00:28:45.2510747Z     "ghcr.io/fanling1970/my-1panel:arm64-17a915b"
+2026-12-12T00:28:45.2511271Z   ],
+2026-12-12T00:28:45.2511623Z   "tag-names": [
+2026-12-12T00:28:45.2512047Z     "latest-arm64",
+2026-12-12T00:28:45.2512502Z     "arm64-17a915b"
+2026-12-12T00:28:45.2512891Z   ],
+2026-12-12T00:28:45.2513557Z   "labels": {
+2026-12-12T00:28:45.2514152Z     "org.opencontainers.image.created": "2026-12-12T00:28:45.225Z",
+2026-12-12T00:28:45.2515268Z     "org.opencontainers.image.description": "ä½¿ç¨1panelæºç æå»º",
+2026-12-12T00:28:45.2516018Z     "org.opencontainers.image.licenses": "GPL-3.0",
+2026-12-12T00:28:45.2516979Z     "org.opencontainers.image.revision": "17a915b2c1e7256a890df6bd1c523847a278951a",
+2026-12-12T00:28:45.2518152Z     "org.opencontainers.image.source": "https://github.com/fanling1970/my-1panel",
+2026-12-12T00:28:45.2525622Z     "org.opencontainers.image.title": "my-1panel",
+2026-12-12T00:28:45.2526453Z     "org.opencontainers.image.url": "https://github.com/fanling1970/my-1panel",
+2026-12-12T00:28:45.2527253Z     "org.opencontainers.image.version": "latest-arm64"
+2026-12-12T00:28:45.2527783Z   },
+2026-12-12T00:28:45.2528003Z   "annotations": [
+2026-12-12T00:28:45.2528702Z     "manifest:org.opencontainers.image.created=2026-12-12T00:28:45.225Z",
+2026-12-12T00:28:45.2529484Z     "manifest:org.opencontainers.image.description=ä½¿ç¨1panelæºç æå»º",
+2026-12-12T00:28:45.2530599Z     "manifest:org.opencontainers.image.licenses=GPL-3.0",
+2026-12-12T00:28:45.2531530Z     "manifest:org.opencontainers.image.revision=17a915b2c1e7256a890df6bd1c523847a278951a",
+2026-12-12T00:28:45.2532618Z     "manifest:org.opencontainers.image.source=https://github.com/fanling1970/my-1panel",
+2026-12-12T00:28:45.2533605Z     "manifest:org.opencontainers.image.title=my-1panel",
+2026-12-12T00:28:45.2534551Z     "manifest:org.opencontainers.image.url=https://github.com/fanling1970/my-1panel",
+2026-12-12T00:28:45.2535517Z     "manifest:org.opencontainers.image.version=latest-arm64"
+2026-12-12T00:28:45.2536134Z   ]
+2026-12-12T00:28:45.2536446Z }
+2026-12-12T00:28:45.2536862Z ##[endgroup]
+2026-12-12T00:28:45.2537446Z ##[group]Bake file definition (tags)
+2026-12-12T00:28:45.2537697Z {
+2026-12-12T00:28:45.2537868Z   "target": {
+2026-12-12T00:28:45.2538211Z     "docker-metadata-action": {
+2026-12-12T00:28:45.2538728Z       "tags": [
+2026-12-12T00:28:45.2539075Z         "ghcr.io/fanling1970/my-1panel:latest-arm64",
+2026-12-12T00:28:45.2539599Z         "ghcr.io/fanling1970/my-1panel:arm64-17a915b"
+2026-12-12T00:28:45.2540099Z       ],
+2026-12-12T00:28:45.2540296Z       "args": {
+2026-12-12T00:28:45.2540572Z         "DOCKER_META_IMAGES": "ghcr.io/fanling1970/my-1panel",
+2026-12-12T00:28:45.2541081Z         "DOCKER_META_VERSION": "latest-arm64"
+2026-12-12T00:28:45.2541392Z       }
+2026-12-12T00:28:45.2541723Z     }
+2026-12-12T00:28:45.2541897Z   }
+2026-12-12T00:28:45.2542090Z }
+2026-12-12T00:28:45.2542553Z ##[endgroup]
+2026-12-12T00:28:45.2542914Z ##[group]Bake file definition (labels)
+2026-12-12T00:28:45.2543290Z {
+2026-12-12T00:28:45.2543492Z   "target": {
+2026-12-12T00:28:45.2543708Z     "docker-metadata-action": {
+2026-12-12T00:28:45.2544013Z       "labels": {
+2026-12-12T00:28:45.2544402Z         "org.opencontainers.image.created": "2026-12-12T00:28:45.225Z",
+2026-12-12T00:28:45.2545353Z         "org.opencontainers.image.description": "ä½¿ç¨1panelæºç æå»º",
+2026-12-12T00:28:45.2545980Z         "org.opencontainers.image.licenses": "GPL-3.0",
+2026-12-12T00:28:45.2546476Z         "org.opencontainers.image.revision": "17a915b2c1e7256a890df6bd1c523847a278951a",
+2026-12-12T00:28:45.2547131Z         "org.opencontainers.image.source": "https://github.com/fanling1970/my-1panel",
+2026-12-12T00:28:45.2547626Z         "org.opencontainers.image.title": "my-1panel",
+2026-12-12T00:28:45.2548337Z         "org.opencontainers.image.url": "https://github.com/fanling1970/my-1panel",
+2026-12-12T00:28:45.2549172Z         "org.opencontainers.image.version": "latest-arm64"
+2026-12-12T00:28:45.2549497Z       }
+2026-12-12T00:28:45.2549696Z     }
+2026-12-12T00:28:45.2549863Z   }
+2026-12-12T00:28:45.2550023Z }
+2026-12-12T00:28:45.2550401Z ##[endgroup]
+2026-12-12T00:28:45.2550782Z ##[group]Bake file definition (annotations)
+2026-12-12T00:28:45.2551073Z {
+2026-12-12T00:28:45.2551261Z   "target": {
+2026-12-12T00:28:45.2551484Z     "docker-metadata-action": {
+2026-12-12T00:28:45.2551937Z       "annotations": [
+2026-12-12T00:28:45.2552307Z         "manifest:org.opencontainers.image.created=2026-12-12T00:28:45.225Z",
+2026-12-12T00:28:45.2552924Z         "manifest:org.opencontainers.image.description=ä½¿ç¨1panelæºç æå»º",
+2026-12-12T00:28:45.2553369Z         "manifest:org.opencontainers.image.licenses=GPL-3.0",
+2026-12-12T00:28:45.2553923Z         "manifest:org.opencontainers.image.revision=17a915b2c1e7256a890df6bd1c523847a278951a",
+2026-12-12T00:28:45.2554550Z         "manifest:org.opencontainers.image.source=https://github.com/fanling1970/my-1panel",
+2026-12-12T00:28:45.2555053Z         "manifest:org.opencontainers.image.title=my-1panel",
+2026-12-12T00:28:45.2555555Z         "manifest:org.opencontainers.image.url=https://github.com/fanling1970/my-1panel",
+2026-12-12T00:28:45.2556058Z         "manifest:org.opencontainers.image.version=latest-arm64"
+2026-12-12T00:28:45.2556387Z       ]
+2026-12-12T00:28:45.2556556Z     }
+2026-12-12T00:28:45.2556732Z   }
+2026-12-12T00:28:45.2556898Z }
+2026-12-12T00:28:45.2557228Z ##[endgroup]
+2026-12-12T00:28:45.2900643Z ##[group]Run docker/build-push-action@v6
+2026-12-12T00:28:45.2900979Z with:
+2026-12-12T00:28:45.2901173Z   context: .
+2026-12-12T00:28:45.2901387Z   file: dockerfile/Dockerfile
+2026-12-12T00:28:45.2901650Z   platforms: linux/arm64
+2026-12-12T00:28:45.2901876Z   push: true
+2026-12-12T00:28:45.2902264Z   tags: ghcr.io/fanling1970/my-1panel:latest-arm64
+ghcr.io/fanling1970/my-1panel:arm64-17a915b
+2026-12-12T00:28:45.2904352Z   labels: org.opencontainers.image.created=2026-12-12T00:28:45.225Z
+org.opencontainers.image.description=ä½¿ç¨1panelæºç æå»º
+org.opencontainers.image.licenses=GPL-3.0
+org.opencontainers.image.revision=17a915b2c1e7256a890df6bd1c523847a278951a
+org.opencontainers.image.source=https://github.com/fanling1970/my-1panel
+org.opencontainers.image.title=my-1panel
+org.opencontainers.image.url=https://github.com/fanling1970/my-1panel
+org.opencontainers.image.version=latest-arm64
+2026-12-12T00:28:45.2906190Z   cache-from: type=gha
+2026-12-12T00:28:45.2906499Z   cache-to: type=gha,mode=max
+2026-12-12T00:28:45.2906754Z   build-args: TARGETARCH=arm64
+
+2026-12-12T00:28:45.2906991Z   load: false
+2026-12-12T00:28:45.2907184Z   no-cache: false
+2026-12-12T00:28:45.2907382Z   pull: false
+2026-12-12T00:28:45.2910545Z   github-token: ***
+2026-12-12T00:28:45.2910761Z env:
+2026-12-12T00:28:45.2910944Z   REGISTRY: ghcr.io
+2026-12-12T00:28:45.2911163Z   IMAGE_NAME: fanling1970/my-1panel
+2026-12-12T00:28:45.2911460Z   DOCKER_METADATA_OUTPUT_VERSION: latest-arm64
+2026-12-12T00:28:45.2912057Z   DOCKER_METADATA_OUTPUT_TAGS: ghcr.io/fanling1970/my-1panel:latest-arm64
+ghcr.io/fanling1970/my-1panel:arm64-17a915b
+2026-12-12T00:28:45.2912667Z   DOCKER_METADATA_OUTPUT_TAG_NAMES: latest-arm64
+arm64-17a915b
+2026-12-12T00:28:45.2914654Z   DOCKER_METADATA_OUTPUT_LABELS: org.opencontainers.image.created=2026-12-12T00:28:45.225Z
+org.opencontainers.image.description=ä½¿ç¨1panelæºç æå»º
+org.opencontainers.image.licenses=GPL-3.0
+org.opencontainers.image.revision=17a915b2c1e7256a890df6bd1c523847a278951a
+org.opencontainers.image.source=https://github.com/fanling1970/my-1panel
+org.opencontainers.image.title=my-1panel
+org.opencontainers.image.url=https://github.com/fanling1970/my-1panel
+org.opencontainers.image.version=latest-arm64
+2026-12-12T00:28:45.2918582Z   DOCKER_METADATA_OUTPUT_ANNOTATIONS: manifest:org.opencontainers.image.created=2026-12-12T00:28:45.225Z
+manifest:org.opencontainers.image.description=ä½¿ç¨1panelæºç æå»º
+manifest:org.opencontainers.image.licenses=GPL-3.0
+manifest:org.opencontainers.image.revision=17a915b2c1e7256a890df6bd1c523847a278951a
+manifest:org.opencontainers.image.source=https://github.com/fanling1970/my-1panel
+manifest:org.opencontainers.image.title=my-1panel
+manifest:org.opencontainers.image.url=https://github.com/fanling1970/my-1panel
+manifest:org.opencontainers.image.version=latest-arm64
+2026-12-12T00:28:45.2925101Z   DOCKER_METADATA_OUTPUT_JSON: {"tags":["ghcr.io/fanling1970/my-1panel:latest-arm64","ghcr.io/fanling1970/my-1panel:arm64-17a915b"],"tag-names":["latest-arm64","arm64-17a915b"],"labels":{"org.opencontainers.image.created":"2026-12-12T00:28:45.225Z","org.opencontainers.image.description":"ä½¿ç¨1panelæºç æå»º","org.opencontainers.image.licenses":"GPL-3.0","org.opencontainers.image.revision":"17a915b2c1e7256a890df6bd1c523847a278951a","org.opencontainers.image.source":"https://github.com/fanling1970/my-1panel","org.opencontainers.image.title":"my-1panel","org.opencontainers.image.url":"https://github.com/fanling1970/my-1panel","org.opencontainers.image.version":"latest-arm64"},"annotations":["manifest:org.opencontainers.image.created=2026-12-12T00:28:45.225Z","manifest:org.opencontainers.image.description=ä½¿ç¨1panelæºç æå»º","manifest:org.opencontainers.image.licenses=GPL-3.0","manifest:org.opencontainers.image.revision=17a915b2c1e7256a890df6bd1c523847a278951a","manifest:org.opencontainers.image.source=https://github.com/fanling1970/my-1panel","manifest:org.opencontainers.image.title=my-1panel","manifest:org.opencontainers.image.url=https://github.com/fanling1970/my-1panel","manifest:org.opencontainers.image.version=latest-arm64"]}
+2026-12-12T00:28:45.2930397Z   DOCKER_METADATA_OUTPUT_BAKE_FILE_TAGS: /home/runner/work/_temp/docker-actions-toolkit-sV7CqR/docker-metadata-action-bake-tags.json
+2026-12-12T00:28:45.2931345Z   DOCKER_METADATA_OUTPUT_BAKE_FILE_LABELS: /home/runner/work/_temp/docker-actions-toolkit-sV7CqR/docker-metadata-action-bake-labels.json
+2026-12-12T00:28:45.2932340Z   DOCKER_METADATA_OUTPUT_BAKE_FILE_ANNOTATIONS: /home/runner/work/_temp/docker-actions-toolkit-sV7CqR/docker-metadata-action-bake-annotations.json
+2026-12-12T00:28:45.2933277Z   DOCKER_METADATA_OUTPUT_BAKE_FILE: /home/runner/work/_temp/docker-actions-toolkit-sV7CqR/docker-metadata-action-bake.json
+2026-12-12T00:28:45.2933837Z ##[endgroup]
+2026-12-12T00:28:45.5406910Z (node:3006) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T00:28:45.5407712Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T00:28:45.5427857Z ##[group]GitHub Actions runtime token ACs
+2026-12-12T00:28:45.5435473Z refs/heads/main: read/write
+2026-12-12T00:28:45.5436802Z ##[endgroup]
+2026-12-12T00:28:45.5437365Z ##[group]Docker info
+2026-12-12T00:28:45.5510790Z [command]/usr/bin/docker version
+2026-12-12T00:28:45.5756124Z Client: Docker Engine - Community
+2026-12-12T00:28:45.5759334Z  Version:           29.4.2
+2026-12-12T00:28:45.5759766Z  API version:       1.54
+2026-12-12T00:28:45.5760172Z  Go version:        go1.26.2
+2026-12-12T00:28:45.5760587Z  Git commit:        055a478
+2026-12-12T00:28:45.5761004Z  Built:             Fri May  1 10:24:04 2026
+2026-12-12T00:28:45.5761484Z  OS/Arch:           linux/amd64
+2026-12-12T00:28:45.5761890Z  Context:           default
+2026-12-12T00:28:45.5762126Z 
+2026-12-12T00:28:45.5762299Z Server: Docker Engine - Community
+2026-12-12T00:28:45.5762717Z  Engine:
+2026-12-12T00:28:45.5763029Z   Version:          29.4.2
+2026-12-12T00:28:45.5763467Z   API version:      1.54 (minimum version 1.40)
+2026-12-12T00:28:45.5764055Z   Go version:       go1.26.2
+2026-12-12T00:28:45.5764465Z   Git commit:       d329809
+2026-12-12T00:28:45.5765225Z   Built:            Fri May  1 10:24:04 2026
+2026-12-12T00:28:45.5765820Z   OS/Arch:          linux/amd64
+2026-12-12T00:28:45.5766330Z   Experimental:     false
+2026-12-12T00:28:45.5766807Z  containerd:
+2026-12-12T00:28:45.5767237Z   Version:          v2.4.2
+2026-12-12T00:28:45.5767812Z   GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+2026-12-12T00:28:45.5768549Z  runc:
+2026-12-12T00:28:45.5769153Z   Version:          1.5.3
+2026-12-12T00:28:45.5769546Z   GitCommit:        v1.5.3-0-g46365c62
+2026-12-12T00:28:45.5769996Z  docker-init:
+2026-12-12T00:28:45.5770349Z   Version:          0.19.0
+2026-12-12T00:28:45.5770761Z   GitCommit:        de40ad0
+2026-12-12T00:28:45.5818703Z [command]/usr/bin/docker info
+2026-12-12T00:28:45.6477731Z Client: Docker Engine - Community
+2026-12-12T00:28:45.6478106Z  Version:    29.4.2
+2026-12-12T00:28:45.6478326Z  Context:    default
+2026-12-12T00:28:45.6479088Z  Debug Mode: false
+2026-12-12T00:28:45.6479312Z  Plugins:
+2026-12-12T00:28:45.6479524Z   buildx: Docker Buildx (Docker Inc.)
+2026-12-12T00:28:45.6479874Z     Version:  v0.39.1
+2026-12-12T00:28:45.6480178Z     Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+2026-12-12T00:28:45.6480540Z   compose: Docker Compose (Docker Inc.)
+2026-12-12T00:28:45.6480814Z     Version:  v5.1.3
+2026-12-12T00:28:45.6481091Z     Path:     /usr/libexec/docker/cli-plugins/docker-compose
+2026-12-12T00:28:45.6481333Z 
+2026-12-12T00:28:45.6481413Z Server:
+2026-12-12T00:28:45.6481591Z  Containers: 1
+2026-12-12T00:28:45.6481783Z   Running: 1
+2026-12-12T00:28:45.6481966Z   Paused: 0
+2026-12-12T00:28:45.6482144Z   Stopped: 0
+2026-12-12T00:28:45.6482320Z  Images: 7
+2026-12-12T00:28:45.6482503Z  Server Version: 29.4.2
+2026-12-12T00:28:45.6482725Z  Storage Driver: overlayfs
+2026-12-12T00:28:45.6482993Z   driver-type: io.containerd.snapshotter.v1
+2026-12-12T00:28:45.6483293Z  Logging Driver: json-file
+2026-12-12T00:28:45.6483522Z  Cgroup Driver: systemd
+2026-12-12T00:28:45.6483914Z  Cgroup Version: 2
+2026-12-12T00:28:45.6484120Z  Plugins:
+2026-12-12T00:28:45.6484310Z   Volume: local
+2026-12-12T00:28:45.6484556Z   Network: bridge host ipvlan macvlan null overlay
+2026-12-12T00:28:45.6484974Z   Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+2026-12-12T00:28:45.6485368Z  CDI spec directories:
+2026-12-12T00:28:45.6485584Z   /etc/cdi
+2026-12-12T00:28:45.6485762Z   /var/run/cdi
+2026-12-12T00:28:45.6485958Z  Swarm: inactive
+2026-12-12T00:28:45.6486182Z  Runtimes: io.containerd.runc.v2 runc
+2026-12-12T00:28:45.6486450Z  Default Runtime: runc
+2026-12-12T00:28:45.6486666Z  Init Binary: docker-init
+2026-12-12T00:28:45.6486967Z  containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+2026-12-12T00:28:45.6487316Z  runc version: v1.5.3-0-g46365c62
+2026-12-12T00:28:45.6487567Z  init version: de40ad0
+2026-12-12T00:28:45.6487777Z  Security Options:
+2026-12-12T00:28:45.6487973Z   apparmor
+2026-12-12T00:28:45.6488149Z   seccomp
+2026-12-12T00:28:45.6488344Z    Profile: builtin
+2026-12-12T00:28:45.6488729Z   cgroupns
+2026-12-12T00:28:45.6488935Z  Kernel Version: 7.0.0-1020-azure
+2026-12-12T00:28:45.6489197Z  Operating System: Ubuntu 26.04.1 LTS
+2026-12-12T00:28:45.6489454Z  OSType: linux
+2026-12-12T00:28:45.6489653Z  Architecture: x86_64
+2026-12-12T00:28:45.6489860Z  CPUs: 4
+2026-12-12T00:28:45.6490045Z  Total Memory: 15.61GiB
+2026-12-12T00:28:45.6490265Z  Name: runnervm5g69j
+2026-12-12T00:28:45.6490493Z  ID: 5e6d5f43-d65b-4607-ab1a-5e3524e9d4fe
+2026-12-12T00:28:45.6490768Z  Docker Root Dir: /var/lib/docker
+2026-12-12T00:28:45.6491013Z  Debug Mode: false
+2026-12-12T00:28:45.6491221Z  Username: githubactions
+2026-12-12T00:28:45.6491448Z  Experimental: false
+2026-12-12T00:28:45.6491657Z  Insecure Registries:
+2026-12-12T00:28:45.6491884Z   ::1/128
+2026-12-12T00:28:45.6492054Z   127.0.0.0/8
+2026-12-12T00:28:45.6492245Z  Live Restore Enabled: false
+2026-12-12T00:28:45.6492489Z  Firewall Backend: iptables
+2026-12-12T00:28:45.6492644Z 
+2026-12-12T00:28:45.6513475Z ##[endgroup]
+2026-12-12T00:28:45.6514619Z ##[group]Proxy configuration
+2026-12-12T00:28:45.6517084Z No proxy configuration found
+2026-12-12T00:28:45.6519140Z ##[endgroup]
+2026-12-12T00:28:45.7319735Z ##[group]Buildx version
+2026-12-12T00:28:45.7347097Z [command]/usr/bin/docker buildx version
+2026-12-12T00:28:45.7943844Z github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+2026-12-12T00:28:45.7983224Z ##[endgroup]
+2026-12-12T00:28:45.7983633Z ##[group]Builder info
+2026-12-12T00:28:45.9063845Z {
+2026-12-12T00:28:45.9064309Z   "nodes": [
+2026-12-12T00:28:45.9064663Z     {
+2026-12-12T00:28:45.9065147Z       "name": "builder-cc2c4bb0-2d8e-4c95-90bc-5796b52711da0",
+2026-12-12T00:28:45.9065821Z       "endpoint": "unix:///var/run/docker.sock",
+2026-12-12T00:28:45.9066303Z       "status": "running",
+2026-12-12T00:28:45.9067248Z       "buildkitd-flags": "--allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host",
+2026-12-12T00:28:45.9070975Z       "buildkit": "v0.35.2",
+2026-12-12T00:28:45.9071887Z       "platforms": "linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/386",
+2026-12-12T00:28:45.9072864Z       "features": {
+2026-12-12T00:28:45.9073721Z         "Automatically load images to the Docker Engine image store": true,
+2026-12-12T00:28:45.9074642Z         "Cache export": true,
+2026-12-12T00:28:45.9075087Z         "Direct push": true,
+2026-12-12T00:28:45.9075541Z         "Docker exporter": true,
+2026-12-12T00:28:45.9076054Z         "Multi-platform build": true,
+2026-12-12T00:28:45.9076544Z         "OCI exporter": true
+2026-12-12T00:28:45.9076937Z       },
+2026-12-12T00:28:45.9077264Z       "labels": {
+2026-12-12T00:28:45.9077761Z         "org.mobyproject.buildkit.worker.executor": "oci",
+2026-12-12T00:28:45.9078739Z         "org.mobyproject.buildkit.worker.hostname": "122d3393817c",
+2026-12-12T00:28:45.9079485Z         "org.mobyproject.buildkit.worker.network": "host",
+2026-12-12T00:28:45.9080534Z         "org.mobyproject.buildkit.worker.oci.process-mode": "sandbox",
+2026-12-12T00:28:45.9081514Z         "org.mobyproject.buildkit.worker.selinux.enabled": "false",
+2026-12-12T00:28:45.9082418Z         "org.mobyproject.buildkit.worker.snapshotter": "overlayfs"
+2026-12-12T00:28:45.9083053Z       },
+2026-12-12T00:28:45.9083515Z       "gcPolicy": [
+2026-12-12T00:28:45.9083872Z         {
+2026-12-12T00:28:45.9084064Z           "all": false,
+2026-12-12T00:28:45.9096857Z           "filter": [
+2026-12-12T00:28:45.9097289Z             "type==source.local type==exec.cachemount type==source.git.checkout"
+2026-12-12T00:28:45.9097691Z           ],
+2026-12-12T00:28:45.9097913Z           "keepDuration": "48h0m0s",
+2026-12-12T00:28:45.9098198Z           "maxUsedSpace": "488.3MiB"
+2026-12-12T00:28:45.9098736Z         },
+2026-12-12T00:28:45.9098945Z         {
+2026-12-12T00:28:45.9099129Z           "all": false,
+2026-12-12T00:28:45.9099394Z           "keepDuration": "1440h0m0s",
+2026-12-12T00:28:45.9099668Z           "reservedSpace": "9.313GiB",
+2026-12-12T00:28:45.9099942Z           "maxUsedSpace": "93.13GiB",
+2026-12-12T00:28:45.9100201Z           "minFreeSpace": "27.01GiB"
+2026-12-12T00:28:45.9100442Z         },
+2026-12-12T00:28:45.9100615Z         {
+2026-12-12T00:28:45.9100791Z           "all": false,
+2026-12-12T00:28:45.9101007Z           "reservedSpace": "9.313GiB",
+2026-12-12T00:28:45.9101300Z           "maxUsedSpace": "93.13GiB",
+2026-12-12T00:28:45.9101566Z           "minFreeSpace": "27.01GiB"
+2026-12-12T00:28:45.9101826Z         },
+2026-12-12T00:28:45.9102022Z         {
+2026-12-12T00:28:45.9102197Z           "all": true,
+2026-12-12T00:28:45.9102418Z           "reservedSpace": "9.313GiB",
+2026-12-12T00:28:45.9102678Z           "maxUsedSpace": "93.13GiB",
+2026-12-12T00:28:45.9102928Z           "minFreeSpace": "27.01GiB"
+2026-12-12T00:28:45.9103162Z         }
+2026-12-12T00:28:45.9103329Z       ]
+2026-12-12T00:28:45.9103518Z     }
+2026-12-12T00:28:45.9103680Z   ],
+2026-12-12T00:28:45.9103921Z   "name": "builder-cc2c4bb0-2d8e-4c95-90bc-5796b52711da",
+2026-12-12T00:28:45.9104260Z   "driver": "docker-container",
+2026-12-12T00:28:45.9104527Z   "lastActivity": "2026-12-12T00:28:38.000Z"
+2026-12-12T00:28:45.9104827Z }
+2026-12-12T00:28:45.9105254Z ##[endgroup]
+2026-12-12T00:28:46.1017315Z [command]/usr/bin/docker buildx build --build-arg TARGETARCH=arm64 --cache-from type=gha --cache-to type=gha,mode=max --file dockerfile/Dockerfile --iidfile /home/runner/work/_temp/docker-actions-toolkit-18Ce55/build-iidfile-d9395612b5.txt --label org.opencontainers.image.created=2026-12-12T00:28:45.225Z --label org.opencontainers.image.description=ä½¿ç¨1panelæºç æå»º --label org.opencontainers.image.licenses=GPL-3.0 --label org.opencontainers.image.revision=17a915b2c1e7256a890df6bd1c523847a278951a --label org.opencontainers.image.source=https://github.com/fanling1970/my-1panel --label org.opencontainers.image.title=my-1panel --label org.opencontainers.image.url=https://github.com/fanling1970/my-1panel --label org.opencontainers.image.version=latest-arm64 --platform linux/arm64 --attest type=provenance,mode=max,builder-id=https://github.com/fanling1970/my-1panel/actions/runs/48905999845/attempts/1 --tag ghcr.io/fanling1970/my-1panel:latest-arm64 --tag ghcr.io/fanling1970/my-1panel:arm64-17a915b --metadata-file /home/runner/work/_temp/docker-actions-toolkit-18Ce55/build-metadata-b335e3cbe3.json --push .
+2026-12-12T00:28:46.4345658Z #0 building with "builder-cc2c4bb0-2d8e-4c95-90bc-5796b52711da" instance using docker-container driver
+2026-12-12T00:28:46.4346197Z 
+2026-12-12T00:28:46.4346359Z #1 [internal] load build definition from Dockerfile
+2026-12-12T00:28:46.4346723Z #1 transferring dockerfile: 2.37kB 0.0s done
+2026-12-12T00:28:46.4347000Z #1 DONE 0.0s
+2026-12-12T00:28:46.4347122Z 
+2026-12-12T00:28:46.4347294Z #2 [internal] load metadata for docker.io/library/node:22-alpine
+2026-12-12T00:28:46.6116112Z #2 ...
+2026-12-12T00:28:46.6116405Z 
+2026-12-12T00:28:46.6116777Z #3 [auth] library/node:pull token for registry-1.docker.io
+2026-12-12T00:28:46.6117545Z #3 DONE 0.0s
+2026-12-12T00:28:46.6117792Z 
+2026-12-12T00:28:46.6118844Z #4 [auth] library/golang:pull token for registry-1.docker.io
+2026-12-12T00:28:46.6119359Z #4 DONE 0.0s
+2026-12-12T00:28:46.6119518Z 
+2026-12-12T00:28:46.6119729Z #5 [auth] library/alpine:pull token for registry-1.docker.io
+2026-12-12T00:28:46.6120131Z #5 DONE 0.0s
+2026-12-12T00:28:46.7612151Z 
+2026-12-12T00:28:46.7612683Z #6 [internal] load metadata for docker.io/library/alpine:3.22
+2026-12-12T00:28:47.0491049Z #6 ...
+2026-12-12T00:28:47.0491353Z 
+2026-12-12T00:28:47.0491710Z #7 [internal] load metadata for docker.io/library/golang:1.27-alpine
+2026-12-12T00:28:47.0493014Z #7 DONE 0.8s
+2026-12-12T00:28:47.2408258Z 
+2026-12-12T00:28:47.2409154Z #6 [internal] load metadata for docker.io/library/alpine:3.22
+2026-12-12T00:28:47.2409814Z #6 DONE 0.8s
+2026-12-12T00:28:47.2410027Z 
+2026-12-12T00:28:47.2410321Z #2 [internal] load metadata for docker.io/library/node:22-alpine
+2026-12-12T00:28:47.2410947Z #2 DONE 0.8s
+2026-12-12T00:28:47.2411103Z 
+2026-12-12T00:28:47.2411223Z #8 [internal] load .dockerignore
+2026-12-12T00:28:47.2411604Z #8 transferring context: 2B done
+2026-12-12T00:28:47.2412051Z #8 DONE 0.0s
+2026-12-12T00:28:47.2412256Z 
+2026-12-12T00:28:47.2412361Z #9 [internal] load build context
+2026-12-12T00:28:47.2412620Z #9 DONE 0.0s
+2026-12-12T00:28:47.2412788Z 
+2026-12-12T00:28:47.2413464Z #10 [frontend-builder 1/6] FROM docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+2026-12-12T00:28:47.2414850Z #10 resolve docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 done
+2026-12-12T00:28:47.2415498Z #10 DONE 0.0s
+2026-12-12T00:28:47.2415625Z 
+2026-12-12T00:28:47.2416056Z #11 [stage-3 1/5] FROM docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+2026-12-12T00:28:47.2416974Z #11 resolve docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f done
+2026-12-12T00:28:47.2417564Z #11 DONE 0.0s
+2026-12-12T00:28:47.2417704Z 
+2026-12-12T00:28:47.2418174Z #12 [agent-builder 1/7] FROM docker.io/library/golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1
+2026-12-12T00:28:47.2419417Z #12 resolve docker.io/library/golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 done
+2026-12-12T00:28:47.2420045Z #12 DONE 0.0s
+2026-12-12T00:28:47.2420163Z 
+2026-12-12T00:28:47.2420321Z #13 importing cache manifest from gha:657888867731015620
+2026-12-12T00:28:47.2574870Z #13 DONE 0.2s
+2026-12-12T00:28:47.3737591Z 
+2026-12-12T00:28:47.3740954Z #12 [agent-builder 1/7] FROM docker.io/library/golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1
+2026-12-12T00:28:47.4807124Z #12 ...
+2026-12-12T00:28:47.4807934Z 
+2026-12-12T00:28:47.4813023Z #11 [stage-3 1/5] FROM docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+2026-12-12T00:28:47.4815021Z #11 sha256:fea5b91588ca539ff8a89d7d5df6c6d65d6ab7bd89145ba57f32c302cf02ffbe 4.13MB / 4.13MB 0.2s done
+2026-12-12T00:28:47.4829384Z #11 DONE 0.2s
+2026-12-12T00:28:47.4838582Z 
+2026-12-12T00:28:47.4839183Z #12 [agent-builder 1/7] FROM docker.io/library/golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1
+2026-12-12T00:28:47.4840956Z #12 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32B / 32B 0.1s done
+2026-12-12T00:28:47.4841817Z #12 sha256:1f4f493ce3502810d6b40dd9273e2ebc50f070629846da01999bd29664486788 125B / 125B 0.1s done
+2026-12-12T00:28:47.4842481Z #12 sha256:aaea1a0a974c5e19d53ec377804f10ddc918cd382c52d925b3e8da583dacfdb7 0B / 67.87MB 0.2s
+2026-12-12T00:28:47.6161245Z #12 sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39 4.21MB / 4.21MB 0.1s done
+2026-12-12T00:28:47.6164306Z #12 extracting sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39
+2026-12-12T00:28:47.6166058Z #12 sha256:e9eadba29be706d9f6908ebd42e7e2a108caefbcd1595ab0b48d68cf88e0ab66 246.96kB / 246.96kB 0.1s done
+2026-12-12T00:28:47.7234154Z #12 sha256:aaea1a0a974c5e19d53ec377804f10ddc918cd382c52d925b3e8da583dacfdb7 15.73MB / 67.87MB 0.3s
+2026-12-12T00:28:47.8284148Z #12 sha256:aaea1a0a974c5e19d53ec377804f10ddc918cd382c52d925b3e8da583dacfdb7 59.77MB / 67.87MB 0.5s
+2026-12-12T00:28:47.9692965Z #12 sha256:aaea1a0a974c5e19d53ec377804f10ddc918cd382c52d925b3e8da583dacfdb7 67.87MB / 67.87MB 0.5s done
+2026-12-12T00:28:47.9696465Z #12 extracting sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39 0.3s done
+2026-12-12T00:28:47.9699387Z #12 extracting sha256:e9eadba29be706d9f6908ebd42e7e2a108caefbcd1595ab0b48d68cf88e0ab66 0.1s done
+2026-12-12T00:28:47.9702187Z #12 DONE 0.7s
+2026-12-12T00:28:47.9702567Z 
+2026-12-12T00:28:47.9703243Z #11 [stage-3 1/5] FROM docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+2026-12-12T00:28:47.9704586Z #11 extracting sha256:fea5b91588ca539ff8a89d7d5df6c6d65d6ab7bd89145ba57f32c302cf02ffbe 0.4s done
+2026-12-12T00:28:47.9705489Z #11 DONE 0.6s
+2026-12-12T00:28:47.9705693Z 
+2026-12-12T00:28:47.9706432Z #10 [frontend-builder 1/6] FROM docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+2026-12-12T00:28:47.9707833Z #10 sha256:48c339f45009496468513ba80a3c55652d7630d77bf13634f9276ac0bb212034 444B / 444B 0.1s done
+2026-12-12T00:28:47.9712122Z #10 sha256:bbbf4afcad673b2fb98765412ffd7d6fbe6c199a737f247c02feadb8ce8ddd10 1.26MB / 1.26MB 0.1s done
+2026-12-12T00:28:47.9713729Z #10 sha256:3e94d34855e927559b809ed7c9292b17f2be0c50f82bcd72f09d5b7978b0e5d5 55.71MB / 55.71MB 0.4s done
+2026-12-12T00:28:47.9714858Z #10 extracting sha256:3e94d34855e927559b809ed7c9292b17f2be0c50f82bcd72f09d5b7978b0e5d5
+2026-12-12T00:28:48.3383118Z #10 ...
+2026-12-12T00:28:48.3383389Z 
+2026-12-12T00:28:48.3383563Z #9 [internal] load build context
+2026-12-12T00:28:48.3384078Z #9 transferring context: 28.23MB 0.9s done
+2026-12-12T00:28:48.3384719Z #9 DONE 0.9s
+2026-12-12T00:28:48.4886641Z 
+2026-12-12T00:28:48.4887821Z #12 [agent-builder 1/7] FROM docker.io/library/golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1
+2026-12-12T00:28:48.4889524Z #12 extracting sha256:aaea1a0a974c5e19d53ec377804f10ddc918cd382c52d925b3e8da583dacfdb7
+2026-12-12T00:28:49.5360240Z #12 ...
+2026-12-12T00:28:49.5361380Z 
+2026-12-12T00:28:49.5362082Z #10 [frontend-builder 1/6] FROM docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+2026-12-12T00:28:49.5363204Z #10 extracting sha256:3e94d34855e927559b809ed7c9292b17f2be0c50f82bcd72f09d5b7978b0e5d5 1.6s done
+2026-12-12T00:28:49.5363715Z #10 DONE 2.3s
+2026-12-12T00:28:49.7344571Z 
+2026-12-12T00:28:49.7346136Z #10 [frontend-builder 1/6] FROM docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+2026-12-12T00:28:49.7348221Z #10 extracting sha256:bbbf4afcad673b2fb98765412ffd7d6fbe6c199a737f247c02feadb8ce8ddd10 0.0s done
+2026-12-12T00:28:49.7350428Z #10 extracting sha256:48c339f45009496468513ba80a3c55652d7630d77bf13634f9276ac0bb212034 done
+2026-12-12T00:28:49.7351518Z #10 DONE 2.3s
+2026-12-12T00:28:49.7351835Z 
+2026-12-12T00:28:49.7352082Z #14 [frontend-builder 2/6] WORKDIR /src/frontend
+2026-12-12T00:28:50.2947456Z #14 DONE 0.7s
+2026-12-12T00:28:50.2949583Z 
+2026-12-12T00:28:50.2952448Z #15 [stage-3 2/5] RUN apk add --no-cache tzdata curl ca-certificates     && cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime     && echo "Asia/Shanghai" > /etc/timezone
+2026-12-12T00:28:50.2954957Z #15 0.258 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/aarch64/APKINDEX.tar.gz
+2026-12-12T00:28:50.2956358Z #15 1.218 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/aarch64/APKINDEX.tar.gz
+2026-12-12T00:28:50.4446430Z #15 ...
+2026-12-12T00:28:50.4447066Z 
+2026-12-12T00:28:50.4467030Z #16 [frontend-builder 3/6] COPY frontend/package.json frontend/package-lock.json ./
+2026-12-12T00:28:50.4468299Z #16 DONE 0.2s
+2026-12-12T00:28:50.5965045Z 
+2026-12-12T00:28:50.5967622Z #17 [frontend-builder 4/6] RUN npm ci --ignore-scripts
+2026-12-12T00:28:52.6434502Z #17 ...
+2026-12-12T00:28:52.6435312Z 
+2026-12-12T00:28:52.6436143Z #12 [agent-builder 1/7] FROM docker.io/library/golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1
+2026-12-12T00:28:52.6437754Z #12 extracting sha256:aaea1a0a974c5e19d53ec377804f10ddc918cd382c52d925b3e8da583dacfdb7 4.5s done
+2026-12-12T00:28:52.6439120Z #12 extracting sha256:1f4f493ce3502810d6b40dd9273e2ebc50f070629846da01999bd29664486788 done
+2026-12-12T00:28:52.6440612Z #12 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+2026-12-12T00:28:52.6441575Z #12 DONE 5.2s
+2026-12-12T00:28:52.7342491Z 
+2026-12-12T00:28:52.7343459Z #18 [agent-builder 2/7] WORKDIR /src/agent
+2026-12-12T00:28:52.7344150Z #18 DONE 0.2s
+2026-12-12T00:28:52.7344399Z 
+2026-12-12T00:28:52.7345643Z #15 [stage-3 2/5] RUN apk add --no-cache tzdata curl ca-certificates     && cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime     && echo "Asia/Shanghai" > /etc/timezone
+2026-12-12T00:28:52.7347240Z #15 3.306 (1/11) Installing ca-certificates (20261020-r0)
+2026-12-12T00:28:52.7348024Z #15 3.389 (2/11) Installing brotli-libs (1.1.1-r0)
+2026-12-12T00:28:52.7348906Z #15 3.457 (3/11) Installing c-ares (1.34.9-r0)
+2026-12-12T00:28:52.7349465Z #15 3.493 (4/11) Installing libunistring (1.3-r0)
+2026-12-12T00:28:52.7350100Z #15 3.596 (5/11) Installing libidn2 (2.3.7-r0)
+2026-12-12T00:28:52.7351435Z #15 3.635 (6/11) Installing nghttp2-libs (1.69.0-r0)
+2026-12-12T00:28:52.7351992Z #15 3.667 (7/11) Installing libpsl (0.21.5-r3)
+2026-12-12T00:28:52.7352555Z #15 3.695 (8/11) Installing zstd-libs (1.6.0-r1)
+2026-12-12T00:28:52.7353126Z #15 3.755 (9/11) Installing libcurl (8.14.1-r4)
+2026-12-12T00:28:52.7353690Z #15 3.814 (10/11) Installing curl (8.14.1-r4)
+2026-12-12T00:28:52.7354234Z #15 3.853 (11/11) Installing tzdata (2026f-r0)
+2026-12-12T00:28:52.7354789Z #15 4.031 Executing busybox-1.37.0-r20.trigger
+2026-12-12T00:28:52.7355406Z #15 4.088 Executing ca-certificates-20261020-r0.trigger
+2026-12-12T00:28:52.7355976Z #15 4.595 OK: 13 MiB in 27 packages
+2026-12-12T00:28:52.9377659Z #15 DONE 4.9s
+2026-12-12T00:28:52.9378161Z 
+2026-12-12T00:28:52.9378668Z #19 [core-builder 2/7] WORKDIR /src/core
+2026-12-12T00:28:52.9379186Z #19 DONE 0.2s
+2026-12-12T00:28:52.9379391Z 
+2026-12-12T00:28:52.9379654Z #20 [agent-builder 3/7] COPY agent/go.mod agent/go.sum ./
+2026-12-12T00:28:52.9380244Z #20 DONE 0.0s
+2026-12-12T00:28:52.9380445Z 
+2026-12-12T00:28:52.9380624Z #21 [agent-builder 4/7] RUN go mod download
+2026-12-12T00:29:18.2608910Z #21 ...
+2026-12-12T00:29:18.2609156Z 
+2026-12-12T00:29:18.2609452Z #17 [frontend-builder 4/6] RUN npm ci --ignore-scripts
+2026-12-12T00:29:18.2610669Z #17 27.82 npm warn deprecated stringify-package@1.0.1: This module is not used anymore, and has been replaced by @npmcli/package-json
+2026-12-12T00:29:21.3318000Z #17 30.89 npm warn deprecated q@1.5.1: You or someone you depend on is using Q, the JavaScript Promise library that gave JavaScript developers strong feelings about promises. They can almost certainly migrate to the native JavaScript promise now. Thank you literally everyone for joining me in this bet against the odds. Be excellent to each other.
+2026-12-12T00:29:21.3321378Z #17 30.89 npm warn deprecated
+2026-12-12T00:29:21.3322690Z #17 30.89 npm warn deprecated (For a CapTP with native promises, see @endo/eventual-send and @endo/captp)
+2026-12-12T00:29:38.6453947Z #17 48.20 npm warn deprecated @types/uuid@11.0.0: This is a stub types definition. uuid provides its own type definitions, so you do not need this installed.
+2026-12-12T00:31:29.6411239Z #17 ...
+2026-12-12T00:31:29.6415826Z 
+2026-12-12T00:31:29.6418955Z #21 [agent-builder 4/7] RUN go mod download
+2026-12-12T00:31:29.6419826Z #21 DONE 156.9s
+2026-12-12T00:31:29.7924660Z 
+2026-12-12T00:31:29.7925463Z #22 [agent-builder 5/7] COPY agent/ ./
+2026-12-12T00:31:30.4899304Z #22 DONE 0.8s
+2026-12-12T00:31:30.4903038Z 
+2026-12-12T00:31:30.4904198Z #17 [frontend-builder 4/6] RUN npm ci --ignore-scripts
+2026-12-12T00:31:30.6017081Z #17 ...
+2026-12-12T00:31:30.6021541Z 
+2026-12-12T00:31:30.6025810Z #23 [agent-builder 6/7] RUN mkdir -p utils/vm/helper/bin &&     curl -fsSL "https://resource.fit2cloud.com/1panel/resource/kvm/1panel-kvm-amd64"       -o utils/vm/helper/bin/1panel-kvm-amd64 &&     curl -fsSL "https://resource.fit2cloud.com/1panel/resource/kvm/1panel-kvm-arm64"       -o utils/vm/helper/bin/1panel-kvm-arm64 &&     chmod +x utils/vm/helper/bin/*
+2026-12-12T00:31:30.7361824Z #23 0.110 /bin/sh: line 0: curl: not found
+2026-12-12T00:31:30.7365424Z #23 ERROR: process "/dev/.buildkit_qemu_emulator /bin/sh -c mkdir -p utils/vm/helper/bin &&     curl -fsSL \"https://resource.fit2cloud.com/1panel/resource/kvm/1panel-kvm-amd64\"       -o utils/vm/helper/bin/1panel-kvm-amd64 &&     curl -fsSL \"https://resource.fit2cloud.com/1panel/resource/kvm/1panel-kvm-arm64\"       -o utils/vm/helper/bin/1panel-kvm-arm64 &&     chmod +x utils/vm/helper/bin/*" did not complete successfully: exit code: 127
+2026-12-12T00:31:30.7367671Z 
+2026-12-12T00:31:30.7367845Z #17 [frontend-builder 4/6] RUN npm ci --ignore-scripts
+2026-12-12T00:31:30.7368286Z #17 CANCELED
+2026-12-12T00:31:30.7598943Z ------
+2026-12-12T00:31:30.7603880Z  > [agent-builder 6/7] RUN mkdir -p utils/vm/helper/bin &&     curl -fsSL "https://resource.fit2cloud.com/1panel/resource/kvm/1panel-kvm-amd64"       -o utils/vm/helper/bin/1panel-kvm-amd64 &&     curl -fsSL "https://resource.fit2cloud.com/1panel/resource/kvm/1panel-kvm-arm64"       -o utils/vm/helper/bin/1panel-kvm-arm64 &&     chmod +x utils/vm/helper/bin/*:
+2026-12-12T00:31:30.7606289Z line 0: curl: not found
+2026-12-12T00:31:30.7606530Z ------
+2026-12-12T00:31:30.7616868Z Dockerfile:38
+2026-12-12T00:31:30.7617376Z --------------------
+2026-12-12T00:31:30.7617976Z   37 |     # KVM helper binaries are gitignored; download them
+2026-12-12T00:31:30.7618837Z   38 | >>> RUN mkdir -p utils/vm/helper/bin && \
+2026-12-12T00:31:30.7623553Z   39 | >>>     curl -fsSL "https://resource.fit2cloud.com/1panel/resource/kvm/1panel-kvm-amd64" \
+2026-12-12T00:31:30.7624242Z   40 | >>>       -o utils/vm/helper/bin/1panel-kvm-amd64 && \
+2026-12-12T00:31:30.7624746Z   41 | >>>     curl -fsSL "https://resource.fit2cloud.com/1panel/resource/kvm/1panel-kvm-arm64" \
+2026-12-12T00:31:30.7625266Z   42 | >>>       -o utils/vm/helper/bin/1panel-kvm-arm64 && \
+2026-12-12T00:31:30.7625601Z   43 | >>>     chmod +x utils/vm/helper/bin/*
+2026-12-12T00:31:30.7625956Z   44 |     RUN CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH:-amd64} \
+2026-12-12T00:31:30.7626306Z --------------------
+2026-12-12T00:31:30.7627978Z ERROR: failed to build: failed to solve: process "/dev/.buildkit_qemu_emulator /bin/sh -c mkdir -p utils/vm/helper/bin &&     curl -fsSL \"https://resource.fit2cloud.com/1panel/resource/kvm/1panel-kvm-amd64\"       -o utils/vm/helper/bin/1panel-kvm-amd64 &&     curl -fsSL \"https://resource.fit2cloud.com/1panel/resource/kvm/1panel-kvm-arm64\"       -o utils/vm/helper/bin/1panel-kvm-arm64 &&     chmod +x utils/vm/helper/bin/*" did not complete successfully: exit code: 127
+2026-12-12T00:31:30.7746283Z ##[group]Reference
+2026-12-12T00:31:30.8837408Z builder-cc2c4bb0-2d8e-4c95-90bc-5796b52711da/builder-cc2c4bb0-2d8e-4c95-90bc-5796b52711da0/9i7fb63tnza4d5rvc5y59uxfi
+2026-12-12T00:31:30.8840058Z ##[endgroup]
+2026-12-12T00:31:30.8841896Z ##[group]Check build summary support
+2026-12-12T00:31:30.8843930Z Build summary supported!
+2026-12-12T00:31:30.8844757Z ##[endgroup]
+2026-12-12T00:31:30.8878316Z ##[error]buildx failed with: ERROR: failed to build: failed to solve: process "/dev/.buildkit_qemu_emulator /bin/sh -c mkdir -p utils/vm/helper/bin &&     curl -fsSL \"https://resource.fit2cloud.com/1panel/resource/kvm/1panel-kvm-amd64\"       -o utils/vm/helper/bin/1panel-kvm-amd64 &&     curl -fsSL \"https://resource.fit2cloud.com/1panel/resource/kvm/1panel-kvm-arm64\"       -o utils/vm/helper/bin/1panel-kvm-arm64 &&     chmod +x utils/vm/helper/bin/*" did not complete successfully: exit code: 127
+2026-12-12T00:31:30.9029108Z ##[group]Run echo "=== Build failed ==="
+2026-12-12T00:31:30.9029498Z [36;1mecho "=== Build failed ==="[0m
+2026-12-12T00:31:30.9029779Z [36;1mecho "Exit code: "[0m
+2026-12-12T00:31:30.9065000Z shell: /usr/bin/bash -e {0}
+2026-12-12T00:31:30.9065283Z env:
+2026-12-12T00:31:30.9065476Z   REGISTRY: ghcr.io
+2026-12-12T00:31:30.9065707Z   IMAGE_NAME: fanling1970/my-1panel
+2026-12-12T00:31:30.9066015Z   DOCKER_METADATA_OUTPUT_VERSION: latest-arm64
+2026-12-12T00:31:30.9066592Z   DOCKER_METADATA_OUTPUT_TAGS: ghcr.io/fanling1970/my-1panel:latest-arm64
+ghcr.io/fanling1970/my-1panel:arm64-17a915b
+2026-12-12T00:31:30.9067231Z   DOCKER_METADATA_OUTPUT_TAG_NAMES: latest-arm64
+arm64-17a915b
+2026-12-12T00:31:30.9069629Z   DOCKER_METADATA_OUTPUT_LABELS: org.opencontainers.image.created=2026-12-12T00:28:45.225Z
+org.opencontainers.image.description=ä½¿ç¨1panelæºç æå»º
+org.opencontainers.image.licenses=GPL-3.0
+org.opencontainers.image.revision=17a915b2c1e7256a890df6bd1c523847a278951a
+org.opencontainers.image.source=https://github.com/fanling1970/my-1panel
+org.opencontainers.image.title=my-1panel
+org.opencontainers.image.url=https://github.com/fanling1970/my-1panel
+org.opencontainers.image.version=latest-arm64
+2026-12-12T00:31:30.9073522Z   DOCKER_METADATA_OUTPUT_ANNOTATIONS: manifest:org.opencontainers.image.created=2026-12-12T00:28:45.225Z
+manifest:org.opencontainers.image.description=ä½¿ç¨1panelæºç æå»º
+manifest:org.opencontainers.image.licenses=GPL-3.0
+manifest:org.opencontainers.image.revision=17a915b2c1e7256a890df6bd1c523847a278951a
+manifest:org.opencontainers.image.source=https://github.com/fanling1970/my-1panel
+manifest:org.opencontainers.image.title=my-1panel
+manifest:org.opencontainers.image.url=https://github.com/fanling1970/my-1panel
+manifest:org.opencontainers.image.version=latest-arm64
+2026-12-12T00:31:30.9080038Z   DOCKER_METADATA_OUTPUT_JSON: {"tags":["ghcr.io/fanling1970/my-1panel:latest-arm64","ghcr.io/fanling1970/my-1panel:arm64-17a915b"],"tag-names":["latest-arm64","arm64-17a915b"],"labels":{"org.opencontainers.image.created":"2026-12-12T00:28:45.225Z","org.opencontainers.image.description":"ä½¿ç¨1panelæºç æå»º","org.opencontainers.image.licenses":"GPL-3.0","org.opencontainers.image.revision":"17a915b2c1e7256a890df6bd1c523847a278951a","org.opencontainers.image.source":"https://github.com/fanling1970/my-1panel","org.opencontainers.image.title":"my-1panel","org.opencontainers.image.url":"https://github.com/fanling1970/my-1panel","org.opencontainers.image.version":"latest-arm64"},"annotations":["manifest:org.opencontainers.image.created=2026-12-12T00:28:45.225Z","manifest:org.opencontainers.image.description=ä½¿ç¨1panelæºç æå»º","manifest:org.opencontainers.image.licenses=GPL-3.0","manifest:org.opencontainers.image.revision=17a915b2c1e7256a890df6bd1c523847a278951a","manifest:org.opencontainers.image.source=https://github.com/fanling1970/my-1panel","manifest:org.opencontainers.image.title=my-1panel","manifest:org.opencontainers.image.url=https://github.com/fanling1970/my-1panel","manifest:org.opencontainers.image.version=latest-arm64"]}
+2026-12-12T00:31:30.9085272Z   DOCKER_METADATA_OUTPUT_BAKE_FILE_TAGS: /home/runner/work/_temp/docker-actions-toolkit-sV7CqR/docker-metadata-action-bake-tags.json
+2026-12-12T00:31:30.9086221Z   DOCKER_METADATA_OUTPUT_BAKE_FILE_LABELS: /home/runner/work/_temp/docker-actions-toolkit-sV7CqR/docker-metadata-action-bake-labels.json
+2026-12-12T00:31:30.9087204Z   DOCKER_METADATA_OUTPUT_BAKE_FILE_ANNOTATIONS: /home/runner/work/_temp/docker-actions-toolkit-sV7CqR/docker-metadata-action-bake-annotations.json
+2026-12-12T00:31:30.9088136Z   DOCKER_METADATA_OUTPUT_BAKE_FILE: /home/runner/work/_temp/docker-actions-toolkit-sV7CqR/docker-metadata-action-bake.json
+2026-12-12T00:31:30.9088804Z ##[endgroup]
+2026-12-12T00:31:30.9164526Z === Build failed ===
+2026-12-12T00:31:30.9164900Z Exit code: 
+2026-12-12T00:31:30.9263337Z Post job cleanup.
+2026-12-12T00:31:31.1743963Z ##[group]Generating build summary
+2026-12-12T00:31:31.1749461Z exporting build record to /home/runner/work/_temp/docker-actions-toolkit-o3NN3c/export
+2026-12-12T00:31:31.1764094Z (node:3614) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T00:31:31.1765298Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T00:31:31.4122990Z [command]/usr/bin/docker buildx history export --builder builder-cc2c4bb0-2d8e-4c95-90bc-5796b52711da --output /home/runner/work/_temp/docker-actions-toolkit-o3NN3c/export/fanling1970~my-1panel~9I7FB6.dockerbuild 9i7fb63tnza4d5rvc5y59uxfi --finalize
+2026-12-12T00:31:31.5716959Z Build record written to /home/runner/work/_temp/docker-actions-toolkit-o3NN3c/export/fanling1970~my-1panel~9I7FB6.dockerbuild (36.17 KB)
+2026-12-12T00:31:31.5744793Z Uploading fanling1970~my-1panel~9I7FB6.dockerbuild to blob storage
+2026-12-12T00:31:31.8859607Z Beginning upload of artifact content to blob storage
+2026-12-12T00:31:31.8951521Z (node:3614) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T00:31:31.8961998Z Uploaded bytes 37035
+2026-12-12T00:31:32.1458227Z Finished uploading artifact content to blob storage!
+2026-12-12T00:31:32.1464415Z SHA256 hash of uploaded artifact is f308fbaf636fd8e8a9680d864029ba5f505471943c1e4bee9ddead59a1c40ebb
+2026-12-12T00:31:32.1466274Z Finalizing artifact upload
+2026-12-12T00:31:32.5909265Z Artifact successfully finalized (16586726966)
+2026-12-12T00:31:32.5910770Z Artifact download URL: https://github.com/fanling1970/my-1panel/actions/runs/48905999845/artifacts/16586726966
+2026-12-12T00:31:32.5955501Z Writing summary
+2026-12-12T00:31:32.5971424Z ##[endgroup]
+2026-12-12T00:31:32.5972623Z ##[group]Removing temp folder /home/runner/work/_temp/docker-actions-toolkit-18Ce55
+2026-12-12T00:31:32.5973776Z ##[endgroup]
+2026-12-12T00:31:32.5974423Z ##[group]Post cache
+2026-12-12T00:31:32.5986887Z State not set
+2026-12-12T00:31:32.5987833Z ##[endgroup]
+2026-12-12T00:31:32.6306591Z Post job cleanup.
+2026-12-12T00:31:32.9983895Z ##[group]Logout from ghcr.io
+2026-12-12T00:31:33.0009825Z (node:3754) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T00:31:33.0011037Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T00:31:33.0068065Z [command]/usr/bin/docker logout ghcr.io
+2026-12-12T00:31:33.0276983Z Removing login credentials for ghcr.io
+2026-12-12T00:31:33.0332400Z ##[endgroup]
+2026-12-12T00:31:33.0333244Z ##[group]Post cache
+2026-12-12T00:31:33.0336101Z State not set
+2026-12-12T00:31:33.0338033Z ##[endgroup]
+2026-12-12T00:31:33.0603180Z Post job cleanup.
+2026-12-12T00:31:33.3979217Z ##[group]Removing builder
+2026-12-12T00:31:33.3987357Z (node:3775) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T00:31:33.3989108Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T00:31:33.5556211Z [command]/usr/bin/docker buildx rm builder-cc2c4bb0-2d8e-4c95-90bc-5796b52711da
+2026-12-12T00:31:43.6715963Z builder-cc2c4bb0-2d8e-4c95-90bc-5796b52711da removed
+2026-12-12T00:31:43.6769273Z ##[endgroup]
+2026-12-12T00:31:43.6769813Z ##[group]Cleaning up certificates
+2026-12-12T00:31:43.6771738Z ##[endgroup]
+2026-12-12T00:31:43.6772536Z ##[group]Post cache
+2026-12-12T00:31:43.6774810Z State not set
+2026-12-12T00:31:43.6775408Z ##[endgroup]
+2026-12-12T00:31:43.6987224Z Post job cleanup.
+2026-12-12T00:31:43.7875778Z [command]/usr/bin/git version
+2026-12-12T00:31:43.7924883Z git version 2.56.1
+2026-12-12T00:31:43.7971064Z Temporarily overriding HOME='/home/runner/work/_temp/c74572cb-70c0-4734-94ab-fee209582bc8' before making global git config changes
+2026-12-12T00:31:43.7972694Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T00:31:43.7977507Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/my-1panel/my-1panel
+2026-12-12T00:31:43.8023889Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T00:31:43.8063235Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T00:31:43.8411396Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T00:31:43.8440289Z http.https://github.com/.extraheader
+2026-12-12T00:31:43.8454910Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T00:31:43.8506709Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T00:31:43.8854627Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T00:31:43.8894770Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T00:31:43.9330365Z Cleaning up orphan processes
+2026-12-12T00:31:43.9751072Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, docker/build-push-action@v6, docker/login-action@v3, docker/metadata-action@v5, docker/setup-buildx-action@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

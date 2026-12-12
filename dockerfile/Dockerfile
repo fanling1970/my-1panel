@@ -28,6 +28,7 @@ RUN CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH:-amd64} \
 
 # ---------- Stage 3: Build Agent (Go) ----------
 FROM golang:1.27-alpine AS agent-builder
+RUN apk add --no-cache curl
 ENV GOTOOLCHAIN=local
 ENV GOPROXY=https://goproxy.cn,direct
 WORKDIR /src/agent
