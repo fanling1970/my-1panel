@@ -35,14 +35,24 @@ WORKDIR /src/agent
 COPY agent/go.mod agent/go.sum ./
 RUN go mod download
 COPY agent/ ./
-# KVM helper binaries are gitignored; download them
+# KVM helper binaries are gitignored; download them before build, then compile
 RUN mkdir -p utils/vm/helper/bin && \
-    curl -fsSL "https://resource.fit2cloud.com/1panel/resource/kvm/1panel-kvm-amd64" \
-      -o utils/vm/helper/bin/1panel-kvm-amd64 && \
-    curl -fsSL "https://resource.fit2cloud.com/1panel/resource/kvm/1panel-kvm-arm64" \
-      -o utils/vm/helper/bin/1panel-kvm-arm64 && \
-    chmod +x utils/vm/helper/bin/*
-RUN CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH:-amd64} \
+    { curl -fsSL --retry 3 --retry-delay 5 --connect-timeout 10 --max-time 120 \
+        "https://resource.fit2cloud.com/1panel/resource/kvm/1panel-kvm-amd64" \
+        -o utils/vm/helper/bin/1panel-kvm-amd64 && echo "downloaded from fit2cloud" || \
+      curl -fsSL --retry 3 --retry-delay 5 --connect-timeout 10 --max-time 120 \
+        "https://github.com/fanling1970/my-1dpanel/releases/download/latest/1panel-kvm-amd64" \
+        -o utils/vm/helper/bin/1panel-kvm-amd64; } && \
+    { curl -fsSL --retry 3 --retry-delay 5 --connect-timeout 10 --max-time 120 \
+        "https://resource.fit2cloud.com/1panel/resource/kvm/1panel-kvm-arm64" \
+        -o utils/vm/helper/bin/1panel-kvm-arm64 && echo "downloaded from fit2cloud" || \
+      curl -fsSL --retry 3 --retry-delay 5 --connect-timeout 10 --max-time 120 \
+        "https://github.com/fanling1970/my-1dpanel/releases/download/latest/1panel-kvm-arm64" \
+        -o utils/vm/helper/bin/1panel-kvm-arm64; } && \
+    chmod +x utils/vm/helper/bin/* && \
+    echo "=== KVM helpers downloaded ===" && \
+    ls -la utils/vm/helper/bin/ && \
+    CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH:-amd64} \
     go build -trimpath -ldflags "-s -w" -o /bin/1panel-agent ./cmd/server/main.go
 
 # ---------- Stage 4: Final Image ----------
