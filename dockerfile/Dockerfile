@@ -12,7 +12,7 @@ COPY frontend/ ./
 RUN npm run build:pro
 
 # ---------- Stage 2: Build Core (Go) ----------
-FROM golang:1.24-alpine AS core-builder
+FROM golang:1.27-alpine AS core-builder
 ENV GOTOOLCHAIN=local
 ENV GOPROXY=https://goproxy.cn,direct
 WORKDIR /src/core
@@ -27,7 +27,7 @@ RUN CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH:-amd64} \
     go build -trimpath -ldflags "-s -w" -o /bin/1panel-core ./cmd/server/main.go
 
 # ---------- Stage 3: Build Agent (Go) ----------
-FROM golang:1.24-alpine AS agent-builder
+FROM golang:1.27-alpine AS agent-builder
 RUN apk add --no-cache curl
 ENV GOTOOLCHAIN=local
 ENV GOPROXY=https://goproxy.cn,direct

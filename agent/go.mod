@@ -1,6 +1,6 @@
 module github.com/1Panel-dev/1Panel/agent
 
-go 1.24
+go 1.27.3
 
 godebug multipathtcp=0
 
