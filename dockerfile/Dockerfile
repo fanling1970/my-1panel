@@ -1,6 +1,6 @@
-﻿# =========================================
+# =========================================
 # 1Panel Dockerfile (multi-stage)
-# 鐢ㄦ硶: docker build -f dockerfile/Dockerfile -t 1panel:local .
+# 用法: docker build -f dockerfile/Dockerfile -t 1panel:local .
 # =========================================
 
 # ---------- Stage 1: Build Frontend ----------
@@ -10,17 +10,18 @@ COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --ignore-scripts
 COPY frontend/ ./
 RUN npm run build:pro
-# 浜х墿杈撳嚭鍒?/src/core/cmd/server/web/锛坴ite outDir = ../core/cmd/server/web锛?
+
 # ---------- Stage 2: Build Core (Go) ----------
 FROM golang:1.27-alpine AS core-builder
 ENV GOTOOLCHAIN=local
 ENV GOPROXY=https://goproxy.cn,direct
 WORKDIR /src/core
-# 鍏堟妸鍓嶇鏋勫缓浜х墿鏀惧埌 core/cmd/server/web/锛坵eb.go embed 闇€瑕佽繖浜涙枃浠讹級
+# 先把前端构建产物放到 core/cmd/server/web/（web.go embed 需要这些文件）
 COPY --from=frontend-builder /src/core/cmd/server/web/ ./cmd/server/web/
-# Go 妯″潡渚濊禆锛坓o.mod / go.sum 鍦?core/ 瀛愮洰褰曚笅锛?COPY core/go.mod core/go.sum ./
+# Go 模块依赖
+COPY core/go.mod core/go.sum ./
 RUN go mod download
-# Go 婧愮爜
+# Go 源码
 COPY core/ ./
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH:-amd64} \
     go build -trimpath -ldflags "-s -w" -o /bin/1panel-core ./cmd/server/main.go
@@ -33,6 +34,13 @@ WORKDIR /src/agent
 COPY agent/go.mod agent/go.sum ./
 RUN go mod download
 COPY agent/ ./
+# KVM helper binaries are gitignored; download them
+RUN mkdir -p utils/vm/helper/bin && \
+    curl -fsSL "https://resource.fit2cloud.com/1panel/resource/kvm/1panel-kvm-amd64" \
+      -o utils/vm/helper/bin/1panel-kvm-amd64 && \
+    curl -fsSL "https://resource.fit2cloud.com/1panel/resource/kvm/1panel-kvm-arm64" \
+      -o utils/vm/helper/bin/1panel-kvm-arm64 && \
+    chmod +x utils/vm/helper/bin/*
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH:-amd64} \
     go build -trimpath -ldflags "-s -w" -o /bin/1panel-agent ./cmd/server/main.go
 
@@ -44,15 +52,16 @@ RUN apk add --no-cache tzdata curl ca-certificates \
     && cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime \
     && echo "Asia/Shanghai" > /etc/timezone
 
-# 澶嶅埗浜岃繘鍒?COPY --from=core-builder  /bin/1panel-core  /usr/local/bin/
+# 复制二进制
+COPY --from=core-builder  /bin/1panel-core  /usr/local/bin/
 COPY --from=agent-builder /bin/1panel-agent /usr/local/bin/
 
-# 榛樿閰嶇疆鐩綍
+# 默认配置目录
 ENV INSTALL_DIR=/opt
 ENV BASE_DIR=${INSTALL_DIR}
 WORKDIR ${INSTALL_DIR}
 
 EXPOSE 9999 8080 443
 
-# 鍚姩 core锛堥粯璁わ級
+# 启动 core（默认）
 CMD ["1panel-core", "cmd"]
